@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:13:55+00:00",
+  "generated_at": "2026-12-03T00:26:59+00:00",
   "monitoring_status": "degraded",
   "sentinel2": {
     "latest_observation_date": "2026-11-15",
@@ -47,7 +47,7 @@
   },
   "synthetic_input": false,
   "pipeline_run": {
-    "started_at": "2026-12-01T19:12:14+00:00",
+    "started_at": "2026-12-03T00:24:33+00:00",
     "ok": true,
     "steps": [
       {
@@ -117,6 +117,6 @@
       }
     ],
     "ingested": [],
-    "finished_at": "2026-12-01T19:13:55+00:00"
+    "finished_at": "2026-12-03T00:26:59+00:00"
   }
 }
