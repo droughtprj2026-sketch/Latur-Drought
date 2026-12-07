@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-06T10:21:17+00:00",
+  "generated_at": "2026-12-07T11:35:39+00:00",
   "monitoring_status": "degraded",
   "sentinel2": {
-    "latest_observation_date": "2026-11-15",
-    "latest_period_id": "2026-11",
+    "latest_observation_date": "2026-12-15",
+    "latest_period_id": "2026-12",
     "cloud_percentage": null,
-    "last_successful_update": "2026-11-07T02:57:23+00:00",
+    "last_successful_update": "2026-12-07T11:33:11+00:00",
     "status": "success"
   },
   "chirps": {
@@ -31,11 +31,11 @@
   },
   "thermal": {
     "in_active_formula": false,
-    "months": 1,
+    "months": 2,
     "first": "2026-10",
-    "last": "2026-10",
-    "last_lst": "2026-10",
-    "last_vv": "2026-10",
+    "last": "2026-11",
+    "last_lst": "2026-11",
+    "last_vv": "2026-11",
     "tci_smi_ready": false,
     "lst_source": "LANDSAT/LC08/C02/T1_L2, LANDSAT/LC09/C02/T1_L2",
     "soil_moisture_source": "COPERNICUS/S1_GRD (VV backscatter)"
@@ -47,7 +47,7 @@
   },
   "synthetic_input": false,
   "pipeline_run": {
-    "started_at": "2026-12-06T10:19:36+00:00",
+    "started_at": "2026-12-07T11:30:26+00:00",
     "ok": true,
     "steps": [
       {
@@ -87,13 +87,8 @@
       },
       {
         "name": "thermal 2026-11",
-        "status": "skipped",
-        "detail": "LST/soil moisture not fully published"
-      },
-      {
-        "name": "sentinel2 2026-12",
-        "status": "skipped",
-        "detail": "scenes=0 coverage=0%"
+        "status": "ok",
+        "detail": "LST (Landsat) + VV (Sentinel-1) for 954 villages"
       },
       {
         "name": "chirps 2026-12",
@@ -106,9 +101,14 @@
         "detail": "LST/soil moisture not fully published"
       },
       {
+        "name": "sentinel2 2026-12",
+        "status": "ok",
+        "detail": "scenes=2, scored=900/954"
+      },
+      {
         "name": "rebuild",
         "status": "ok",
-        "detail": "latest scored period 2026-11; zonal_latest.json: ndvi None, evi None, nsmi None, lst 2026-10, vv 2026-10"
+        "detail": "latest scored period 2026-12; zonal_latest.json: ndvi 2026-12, evi 2026-12, nsmi 2026-12, lst 2026-11, vv 2026-11"
       },
       {
         "name": "publish-supabase",
@@ -116,7 +116,9 @@
         "detail": "storage + tables updated"
       }
     ],
-    "ingested": [],
-    "finished_at": "2026-12-06T10:21:17+00:00"
+    "ingested": [
+      "2026-12"
+    ],
+    "finished_at": "2026-12-07T11:35:39+00:00"
   }
 }
