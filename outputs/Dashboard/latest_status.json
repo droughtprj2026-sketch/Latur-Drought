@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:35:39+00:00",
+  "generated_at": "2026-12-08T13:13:21+00:00",
   "monitoring_status": "degraded",
   "sentinel2": {
     "latest_observation_date": "2026-12-15",
@@ -47,7 +47,7 @@
   },
   "synthetic_input": false,
   "pipeline_run": {
-    "started_at": "2026-12-07T11:30:26+00:00",
+    "started_at": "2026-12-08T13:10:33+00:00",
     "ok": true,
     "steps": [
       {
@@ -101,14 +101,9 @@
         "detail": "LST/soil moisture not fully published"
       },
       {
-        "name": "sentinel2 2026-12",
-        "status": "ok",
-        "detail": "scenes=2, scored=900/954"
-      },
-      {
         "name": "rebuild",
         "status": "ok",
-        "detail": "latest scored period 2026-12; zonal_latest.json: ndvi 2026-12, evi 2026-12, nsmi 2026-12, lst 2026-11, vv 2026-11"
+        "detail": "latest scored period 2026-12; zonal_latest.json: ndvi None, evi None, nsmi None, lst 2026-11, vv 2026-11"
       },
       {
         "name": "publish-supabase",
@@ -116,9 +111,7 @@
         "detail": "storage + tables updated"
       }
     ],
-    "ingested": [
-      "2026-12"
-    ],
-    "finished_at": "2026-12-07T11:35:39+00:00"
+    "ingested": [],
+    "finished_at": "2026-12-08T13:13:21+00:00"
   }
 }
