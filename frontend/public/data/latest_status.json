@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:13:21+00:00",
+  "generated_at": "2026-12-09T14:51:19+00:00",
   "monitoring_status": "degraded",
   "sentinel2": {
     "latest_observation_date": "2026-12-15",
@@ -9,9 +9,9 @@
     "status": "success"
   },
   "chirps": {
-    "latest_observation_date": "2026-09-28",
-    "latest_period_id": "2026-09",
-    "last_successful_update": "2026-10-26T02:44:41+00:00",
+    "latest_observation_date": "2026-10-28",
+    "latest_period_id": "2026-10",
+    "last_successful_update": "2026-12-09T14:48:39+00:00",
     "status": "success",
     "qc": {
       "villages": 954
@@ -47,7 +47,7 @@
   },
   "synthetic_input": false,
   "pipeline_run": {
-    "started_at": "2026-12-08T13:10:33+00:00",
+    "started_at": "2026-12-09T14:47:34+00:00",
     "ok": true,
     "steps": [
       {
@@ -71,14 +71,19 @@
         "detail": "954 village polygons"
       },
       {
-        "name": "chirps 2026-10",
-        "status": "skipped",
-        "detail": "month not fully published"
-      },
-      {
         "name": "thermal 2026-10",
         "status": "ok",
         "detail": "LST (Landsat) + VV (Sentinel-1) for 954 villages"
+      },
+      {
+        "name": "chirps 2026-10",
+        "status": "ok",
+        "detail": "rain appended"
+      },
+      {
+        "name": "rescore 2026-10",
+        "status": "ok",
+        "detail": "existing month re-scored with newly arrived inputs"
       },
       {
         "name": "chirps 2026-11",
@@ -111,7 +116,9 @@
         "detail": "storage + tables updated"
       }
     ],
-    "ingested": [],
-    "finished_at": "2026-12-08T13:13:21+00:00"
+    "ingested": [
+      "2026-10"
+    ],
+    "finished_at": "2026-12-09T14:51:19+00:00"
   }
 }

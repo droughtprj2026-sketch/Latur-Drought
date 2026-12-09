@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "chirps",
-  "updated": "2026-10-26T02:44:41+00:00",
+  "updated": "2026-12-09T14:48:39+00:00",
   "entries": [
     {
       "period_id": "2016-01",
@@ -1927,6 +1927,21 @@
       "period_id": "2026-09",
       "observation_date": "2026-09-28",
       "processed_at": "2026-10-26T02:44:41+00:00",
+      "status": "success",
+      "outputs": [
+        "output/spi/extra/csv/village_monthly_rainfall_wide.csv"
+      ],
+      "input_ids": [],
+      "cloud_pct": null,
+      "qc": {
+        "villages": 954
+      },
+      "notes": ""
+    },
+    {
+      "period_id": "2026-10",
+      "observation_date": "2026-10-28",
+      "processed_at": "2026-12-09T14:48:39+00:00",
       "status": "success",
       "outputs": [
         "output/spi/extra/csv/village_monthly_rainfall_wide.csv"
