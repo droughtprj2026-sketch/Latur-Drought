@@ -20,6 +20,38 @@ class GeeAuthError(RuntimeError):
     pass
 
 
+class _ThreadLocalHttplib2:
+    """Thread-safe httplib2 transport used when urllib3-future's HTTP/2 backend is installed."""
+
+    def __init__(self, timeout: float = 120):
+        import threading
+        self._local = threading.local()
+        self._timeout = timeout
+
+    def request(self, *args, **kwargs):
+        h = getattr(self._local, "http", None)
+        if h is None:
+            import httplib2
+            h = self._local.http = httplib2.Http(timeout=self._timeout)
+        return h.request(*args, **kwargs)
+
+    def close(self):
+        h = getattr(self._local, "http", None)
+        if h is not None:
+            h.close()
+
+
+def _http_transport():
+    """Bypass urllib3-future HTTP/2 (hface) when present on Windows, as it can stall large GEE POSTs."""
+    try:
+        import urllib3
+        if hasattr(urllib3, "HttpVersion"):
+            return _ThreadLocalHttplib2(timeout=120)
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
 def init_ee():
     try:
         import ee
@@ -30,14 +62,16 @@ def init_ee():
     raw = os.environ.get("GEE_SERVICE_ACCOUNT_KEY", "").strip()
     if not raw and not project:
         raise GeeAuthError("Set GEE_PROJECT (and GEE_SERVICE_ACCOUNT_KEY in CI). No Earth Engine project is assumed.")
+    transport = _http_transport()
+    init_kw = {"http_transport": transport} if transport is not None else {}
     try:
         if raw:
             text = raw if raw.startswith("{") else Path(raw).read_text(encoding="utf-8")
             key = json.loads(text)
             creds = ee.ServiceAccountCredentials(key["client_email"], key_data=text)
-            ee.Initialize(creds, project=project or key.get("project_id"))
+            ee.Initialize(creds, project=project or key.get("project_id"), **init_kw)
         else:
-            ee.Initialize(project=project)
+            ee.Initialize(project=project, **init_kw)
     except Exception as exc:  # noqa: BLE001
         if raw or not sys.stdin.isatty():
             raise GeeAuthError(
@@ -45,8 +79,33 @@ def init_ee():
                 "GEE_PROJECT and that the service account is registered for Earth Engine."
             ) from exc
         ee.Authenticate()
-        ee.Initialize(project=project)
+        ee.Initialize(project=project, **init_kw)
     return ee
+
+
+def features_bounds(ee, feats):
+    """Bounding rectangle of [ee.Feature] computed locally so GEE requests stay small."""
+    xs, ys = [], []
+
+    def walk(c):
+        if not c:
+            return
+        if isinstance(c[0], (int, float)):
+            xs.append(c[0])
+            ys.append(c[1])
+        else:
+            for item in c:
+                walk(item)
+
+    for f in feats:
+        args = getattr(f, "args", None)
+        geom = args.get("geometry") if isinstance(args, dict) else None
+        coords = getattr(geom, "_coordinates", None)
+        if coords is not None:
+            walk(coords)
+    if xs and ys:
+        return ee.Geometry.Rectangle([min(xs), min(ys), max(xs), max(ys)], proj="EPSG:4326", geodesic=False)
+    return ee.FeatureCollection(feats).geometry().bounds()
 
 
 def village_features(ee, geojson_path: Path):
@@ -145,7 +204,7 @@ def fetch_lst_sm(ee, feats, period: str, tcfg: dict) -> dict | None:
 
     start = ee.Date(f"{period}-01")
     end = start.advance(1, "month")
-    aoi = ee.FeatureCollection(feats).geometry().bounds()
+    aoi = features_bounds(ee, feats)
 
     # --- Landsat 8/9 LST -------------------------------------------------------------------
     lst_col = None

@@ -166,10 +166,10 @@ def _periods_of(df: pd.DataFrame) -> list[str]:
 # GEE fetchers (thin; everything after them is offline-testable)
 # ---------------------------------------------------------------------------
 def fetch_s2(ee, feats, period: str, cloud_pct: int = 40, skip_if_scenes: int | None = None) -> dict:
-    from common.gee import chunks, run_batches
+    from common.gee import chunks, features_bounds, run_batches
     start = ee.Date(f"{period}-01")
     end = start.advance(1, "month")
-    aoi = ee.FeatureCollection(feats).geometry().bounds()
+    aoi = features_bounds(ee, feats)
     col = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
            .filterBounds(aoi).filterDate(start, end)
            .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", cloud_pct)))
