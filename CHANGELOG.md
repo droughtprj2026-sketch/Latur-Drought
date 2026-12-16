@@ -1,5 +1,13 @@
 # Changelog
 
+## December 2026
+
+### Fixed
+- Isolated `test_due_periods_respects_the_since_floor` from live manifests so CI tests stay deterministic as new CHIRPS months complete (`#10`).
+- Added `is_s2_provisional` + `qc["provisional"]` refresh until month-end, `--period` force re-fetch, missing rainfall attachment (`2026-09`), and git persistence for `output/zonal/` and `output/thermal/` (`#11`).
+- Computed local AOI bounds (`features_bounds`) and added a thread-safe `httplib2` transport fallback in `scripts/common/gee.py` to eliminate Windows `urllib3-future` HTTP/2 stalls (`#12`).
+- Added 4-day scheduled `supabase_keepalive.yml` and an `if: always()` Postgres ping in `realtime_drought_sync.yml`, configured Vercel Supabase environment variables, and redeployed `https://latur-drought.vercel.app/` (`#13`).
+
 ## November 2026
 
 ### Changed
