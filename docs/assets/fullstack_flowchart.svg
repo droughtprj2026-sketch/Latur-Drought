@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%" role="img" aria-label="Full Stack Data and Request Flowchart">
+  <defs>
+    
+    <linearGradient id="bgPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF8EE"/>
+      <stop offset="52%" stop-color="#F6EEDD"/>
+      <stop offset="100%" stop-color="#EDE0C7"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#B4532A"/>
+      <stop offset="100%" stop-color="#6B3114"/>
+    </linearGradient>
+    <linearGradient id="cardWell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F8F1E2"/>
+    </linearGradient>
+    <filter id="softShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#4F2410" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrBrown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8A3F17"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B6E6E"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#C9B48C" opacity="0.45"/>
+    </pattern>
+
+    <style>
+      
+      .title { font: 700 18.5px Georgia, "Times New Roman", serif; fill: #3E2010; letter-spacing: 0.3px; }
+      .sub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7A5C3E; }
+      .sec { font: 700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8A5A2B; letter-spacing: 1px; }
+      .hBox { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #3E2010; }
+      .bTxt { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #5C432B; }
+      .mTxt { font: 500 9.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6B3114; }
+      .pill { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FFFDF7; }
+      .flowBrown { fill: none; stroke: #B4532A; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+      .flowGold { fill: none; stroke: #D97706; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 2.1s linear infinite; }
+      .flowTeal { fill: none; stroke: #0B6E6E; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -22; } }
+      .pulse { animation: pulseNode 2.4s ease-in-out infinite; }
+      @keyframes pulseNode { 0%,100% { opacity: 1; r: 4; } 50% { opacity: 0.42; r: 6.2; } }
+      .pulseSlow { animation: pulseSlow 3.4s ease-in-out infinite; }
+      @keyframes pulseSlow { 0%,100% { opacity: 0.95; } 50% { opacity: 0.55; } }
+
+      .lane { fill: #FFFDF7; fill-opacity: 0.55; stroke: #D2BE98; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="620" rx="16" fill="url(#bgPaper)" stroke="#CBB68E" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1120" height="5" rx="3" fill="url(#goldBar)"/>
+
+  <!-- Header -->
+  <text x="26" y="36" class="title">FULL-STACK FLOWCHART · INGESTION PIPELINE &amp; DASHBOARD RUNTIME</text>
+  <text x="26" y="55" class="sub">INCREMENTAL SCHEDULED PROCESSING (TOP SWIMLANE) &amp; LIVE CLIENT / API SERVING (BOTTOM SWIMLANE)</text>
+
+  <!-- Swimlane 1: Backend Pipeline -->
+  <rect x="24" y="72" width="1072" height="314" rx="12" class="lane"/>
+  <text x="40" y="94" class="sec">SWIMLANE A · AUTOMATED EARTH ENGINE INGESTION, SCORING &amp; PUBLISHING FLOW</text>
+
+  <g filter="url(#softShadow)">
+  <rect x="38" y="108" width="184" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="38" y="108" width="184" height="4.5" rx="2.5" fill="#6B3114"/>
+  <text x="52" y="130" class="sec">STEP 01 · TRIGGER</text>
+  <text x="52" y="148" class="hBox">CI / Local Scheduler</text>
+  <rect x="154.0" y="120" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="182.0" y="132" text-anchor="middle" class="pill">START</text>
+  <text x="52" y="166" class="mTxt">Cron 11th &amp; 26th UTC</text>
+  <text x="52" y="182" class="mTxt">Manual --period YYYY-MM</text>
+  <text x="52" y="198" class="bTxt">Loads .env / GH Secrets</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="248" y="108" width="200" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="248" y="108" width="200" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <text x="262" y="130" class="sec">STEP 02 · PRE-FLIGHT</text>
+  <text x="262" y="148" class="hBox">Pytest &amp; SPI Self-Check</text>
+  <rect x="380.0" y="120" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="408.0" y="132" text-anchor="middle" class="pill">GUARD</text>
+  <text x="262" y="166" class="bTxt">45 regression &amp; parity tests</text>
+  <text x="262" y="182" class="bTxt">Recompute historical SPI</text>
+  <text x="262" y="198" class="mTxt">Abort if MAE &gt; 0.05</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="474" y="108" width="214" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="474" y="108" width="214" height="4.5" rx="2.5" fill="#D97706"/>
+  <text x="488" y="130" class="sec">STEP 03 · TARGET MONTHS</text>
+  <text x="488" y="148" class="hBox">due_periods() + Repair</text>
+  <rect x="620.0" y="120" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="648.0" y="132" text-anchor="middle" class="pill">QUEUE</text>
+  <text x="488" y="166" class="bTxt">Months since min(S2, CHIRPS)</text>
+  <text x="488" y="182" class="bTxt">Include provisional S2 months</text>
+  <text x="488" y="198" class="bTxt">Attach missing rain (e.g. 09)</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="714" y="108" width="206" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="714" y="108" width="206" height="4.5" rx="2.5" fill="#B4532A"/>
+  <text x="728" y="130" class="sec">STEP 04 · GEE FETCH</text>
+  <text x="728" y="148" class="hBox">Parallel Sensor Pull</text>
+  <rect x="830.0" y="120" width="78.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="869.0" y="132" text-anchor="middle" class="pill">10 BATCHES</text>
+  <text x="728" y="166" class="bTxt">S2: skip if scenes unchanged</text>
+  <text x="728" y="182" class="bTxt">CHIRPS: need 100% month days</text>
+  <text x="728" y="198" class="bTxt">Landsat/S1: month+7d lag</text>
+</g>
+
+  <!-- Decision diamond / Gate -->
+  <g filter="url(#softShadow)">
+    <polygon points="1014,116 1082,165 1014,214 946,165" fill="#FFFDF7" stroke="#B4532A" stroke-width="1.8"/>
+    <text x="1014" y="161" text-anchor="middle" class="hBox" font-size="11">New / Valid</text>
+    <text x="1014" y="176" text-anchor="middle" class="hBox" font-size="11">Data?</text>
+  </g>
+
+  <!-- Row 2 of Swimlane A -->
+  <g filter="url(#softShadow)">
+  <rect x="714" y="250" width="206" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="714" y="250" width="206" height="4.5" rx="2.5" fill="#8A3F17"/>
+  <text x="728" y="272" class="sec">STEP 05 · SCORING</text>
+  <text x="728" y="290" class="hBox">SPI + VCI + CDI Fusion</text>
+  <rect x="817.2" y="262" width="90.8" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="862.6" y="274" text-anchor="middle" class="pill">cdi-v2026.12</text>
+  <text x="728" y="308" class="mTxt">write_spi_tables() all scales</text>
+  <text x="728" y="324" class="mTxt">build_panel_rows / rescore</text>
+  <text x="728" y="340" class="bTxt">Drop NaN; never fill gaps</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="474" y="250" width="214" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="474" y="250" width="214" height="4.5" rx="2.5" fill="#D97706"/>
+  <text x="488" y="272" class="sec">STEP 06 · ARTIFACTS</text>
+  <text x="488" y="290" class="hBox">Rebuild Downstream</text>
+  <rect x="617.2" y="262" width="58.8" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="646.6" y="274" text-anchor="middle" class="pill">954/954</text>
+  <text x="488" y="308" class="mTxt">village_timeseries.json</text>
+  <text x="488" y="324" class="mTxt">district_monthly &amp; GeoJSON</text>
+  <text x="488" y="340" class="mTxt">zonal_latest &amp; latest_status</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="248" y="250" width="200" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="248" y="250" width="200" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <text x="262" y="272" class="sec">STEP 07 · PUBLISH</text>
+  <text x="262" y="290" class="hBox">Supabase + Git Sync</text>
+  <rect x="380.0" y="262" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="408.0" y="274" text-anchor="middle" class="pill">SYNC</text>
+  <text x="262" y="308" class="bTxt">Upload 11 Storage objects</text>
+  <text x="262" y="324" class="bTxt">Upsert 125k+ monthly rows</text>
+  <text x="262" y="340" class="bTxt">Commit zonal, thermal &amp; CSVs</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="38" y="250" width="184" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="38" y="250" width="184" height="4.5" rx="2.5" fill="#4F2410"/>
+  <text x="52" y="272" class="sec">SKIP / DEGRADED</text>
+  <text x="52" y="290" class="hBox">Honest Status Reporting</text>
+  <rect x="132.0" y="262" width="78.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="171.0" y="274" text-anchor="middle" class="pill">NO FAKE OK</text>
+  <text x="52" y="308" class="bTxt">Keep previous sensor date</text>
+  <text x="52" y="324" class="bTxt">Mark degraded if lag &gt; 1 mo</text>
+  <text x="52" y="340" class="bTxt">Exit non-zero on real fault</text>
+</g>
+
+  <!-- Swimlane A arrows -->
+  <path d="M 222 165 L 246 165" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 448 165 L 472 165" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <path d="M 688 165 L 712 165" class="flowGold" marker-end="url(#arrGold)"/>
+  <path d="M 920 165 L 944 165" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <!-- Yes branch down -->
+  <path d="M 1014 214 L 1014 310 L 922 310" class="flowGold" marker-end="url(#arrGold)"/>
+  <text x="1024" y="266" class="mTxt">YES</text>
+  <!-- No branch bottom-left -->
+  <path d="M 946 165 C 930 232, 232 232, 130 248" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <text x="900" y="240" class="mTxt">NO (SKIP / LAG)</text>
+  <path d="M 714 310 L 690 310" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 474 310 L 450 310" class="flowTeal" marker-end="url(#arrTeal)"/>
+
+  <!-- Swimlane 2: Frontend Request Flow -->
+  <rect x="24" y="400" width="1072" height="176" rx="12" class="lane"/>
+  <text x="40" y="422" class="sec">SWIMLANE B · LIVE USER DASHBOARD &amp; API DATA RESOLUTION FLOW (VERCEL + SUPABASE)</text>
+
+  <g filter="url(#softShadow)">
+  <rect x="38" y="438" width="198" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="38" y="438" width="198" height="4.5" rx="2.5" fill="#B4532A"/>
+  <text x="52" y="460" class="sec">USER REQUEST</text>
+  <text x="52" y="478" class="hBox">Browser Opens Dashboard</text>
+  <rect x="168.0" y="450" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="196.0" y="462" text-anchor="middle" class="pill">CLIENT</text>
+  <text x="52" y="496" class="mTxt">https://latur-drought.vercel.app</text>
+  <text x="52" y="512" class="bTxt">Loads Next.js 14 React bundle</text>
+  <text x="52" y="528" class="mTxt">SSR Leaflet skipped (ssr:false)</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="272" y="438" width="224" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="272" y="438" width="224" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <text x="286" y="460" class="sec">DATA LOADER</text>
+  <text x="286" y="478" class="hBox">dataSource.ts / serverData.ts</text>
+  <rect x="406.0" y="450" width="78.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="445.0" y="462" text-anchor="middle" class="pill">LIVE FETCH</text>
+  <text x="286" y="496" class="mTxt">Checks NEXT_PUBLIC_SUPABASE_URL</text>
+  <text x="286" y="512" class="bTxt">Primary: Storage /drought-data/*</text>
+  <text x="286" y="528" class="bTxt">5-min TTL memo + CORS *</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="532" y="438" width="224" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="532" y="438" width="224" height="4.5" rx="2.5" fill="#D97706"/>
+  <text x="546" y="460" class="sec">RESILIENCE FALLBACK</text>
+  <text x="546" y="478" class="hBox">Bundled Snapshot Guard</text>
+  <rect x="672.4" y="450" width="71.6" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="708.2" y="462" text-anchor="middle" class="pill">SAFEGUARD</text>
+  <text x="546" y="496" class="bTxt">If Storage unreachable / unset:</text>
+  <text x="546" y="512" class="mTxt">Serves /public/data/* copy</text>
+  <text x="546" y="528" class="bTxt">StatusRibbon warns Snapshot</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="792" y="438" width="290" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="792" y="438" width="290" height="4.5" rx="2.5" fill="#6B3114"/>
+  <text x="806" y="460" class="sec">INTERACTIVE RENDER</text>
+  <text x="806" y="478" class="hBox">Map, Charts &amp; API v1</text>
+  <rect x="998.4" y="450" width="71.6" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="1034.2" y="462" text-anchor="middle" class="pill">954 ZONES</text>
+  <text x="806" y="496" class="mTxt">/api/v1/status &amp; /realtime/validate</text>
+  <text x="806" y="512" class="bTxt">954-village Leaflet + Timeline</text>
+  <text x="806" y="528" class="bTxt">AOI Intersection &amp; CSV/PNG Export</text>
+</g>
+
+  <path d="M 236 499 L 270 499" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 496 499 L 530 499" class="flowGold" marker-end="url(#arrGold)"/>
+  <path d="M 756 499 L 790 499" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <!-- Cross-swimlane link from Step 07 Publish down to Live Fetch -->
+  <path d="M 348 370 L 348 436" class="flowTeal" marker-end="url(#arrTeal)"/>
+
+  <text x="26" y="601" class="sub">Department of Geoinformatics, Shivaji University · Keep-alive workflow runs every 4 days so Supabase Postgres stays warm</text>
+</svg>

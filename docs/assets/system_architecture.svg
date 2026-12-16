@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="100%" role="img" aria-label="System Architecture of Latur Near Real-Time Drought Monitoring Platform">
+  <defs>
+    
+    <linearGradient id="bgPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF8EE"/>
+      <stop offset="52%" stop-color="#F6EEDD"/>
+      <stop offset="100%" stop-color="#EDE0C7"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#B4532A"/>
+      <stop offset="100%" stop-color="#6B3114"/>
+    </linearGradient>
+    <linearGradient id="cardWell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F8F1E2"/>
+    </linearGradient>
+    <filter id="softShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#4F2410" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrBrown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8A3F17"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B6E6E"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#C9B48C" opacity="0.45"/>
+    </pattern>
+
+    <style>
+      
+      .title { font: 700 18.5px Georgia, "Times New Roman", serif; fill: #3E2010; letter-spacing: 0.3px; }
+      .sub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7A5C3E; }
+      .sec { font: 700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8A5A2B; letter-spacing: 1px; }
+      .hBox { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #3E2010; }
+      .bTxt { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #5C432B; }
+      .mTxt { font: 500 9.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6B3114; }
+      .pill { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FFFDF7; }
+      .flowBrown { fill: none; stroke: #B4532A; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+      .flowGold { fill: none; stroke: #D97706; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 2.1s linear infinite; }
+      .flowTeal { fill: none; stroke: #0B6E6E; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -22; } }
+      .pulse { animation: pulseNode 2.4s ease-in-out infinite; }
+      @keyframes pulseNode { 0%,100% { opacity: 1; r: 4; } 50% { opacity: 0.42; r: 6.2; } }
+      .pulseSlow { animation: pulseSlow 3.4s ease-in-out infinite; }
+      @keyframes pulseSlow { 0%,100% { opacity: 0.95; } 50% { opacity: 0.55; } }
+
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="600" rx="16" fill="url(#bgPaper)" stroke="#CBB68E" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1120" height="5" rx="3" fill="url(#goldBar)"/>
+  <rect x="16" y="68" width="1088" height="492" rx="12" fill="url(#dotGrid)" stroke="#DFD2BA" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="26" y="36" class="title">SYSTEM ARCHITECTURE · MULTI-SENSOR INGEST TO LIVE DASHBOARD</text>
+  <text x="26" y="55" class="sub">GOOGLE EARTH ENGINE → PYTHON INCREMENTAL ENGINE &amp; CI → SUPABASE STORAGE + POSTGRES → NEXT.JS ON VERCEL</text>
+
+  <rect x="872" y="20" width="222" height="30" rx="15" fill="#FFFDF7" stroke="#C9A875" stroke-width="1.1" filter="url(#softShadow)"/>
+  <circle cx="890" cy="35" r="4" fill="#0B6E6E" class="pulse"/>
+  <text x="902" y="39" class="mTxt">954 VILLAGES · cdi-v2026.12</text>
+
+  <!-- Tier Labels -->
+  <text x="34" y="90" class="sec">1 · EARTH OBSERVATION SOURCES (GEE)</text>
+  <text x="314" y="90" class="sec">2 · PYTHON PIPELINE &amp; CI</text>
+  <text x="598" y="90" class="sec">3 · SUPABASE CLOUD BACKEND</text>
+  <text x="868" y="90" class="sec">4 · VERCEL WEB APP</text>
+
+  <!-- Column 1: GEE Sources -->
+  <g filter="url(#softShadow)">
+  <rect x="30" y="102" width="244" height="100" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="30" y="102" width="244" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <text x="44" y="124" class="sec">OPTICAL · 10M</text>
+  <text x="44" y="142" class="hBox">Sentinel-2 L2A (HARMONIZED)</text>
+  <rect x="206.0" y="114" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="234.0" y="126" text-anchor="middle" class="pill">ACTIVE</text>
+  <text x="44" y="160" class="bTxt">SCL cloud mask &amp; monthly median</text>
+  <text x="44" y="176" class="mTxt">Bands: B2, B4, B8, B11, B12</text>
+  <text x="44" y="192" class="mTxt">Outputs: NDVI, EVI, NSMI</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="30" y="214" width="244" height="100" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="30" y="214" width="244" height="4.5" rx="2.5" fill="#D97706"/>
+  <text x="44" y="236" class="sec">PRECIPITATION · ~5.5KM</text>
+  <text x="44" y="254" class="hBox">UCSB CHIRPS Daily</text>
+  <rect x="203.2" y="226" width="58.8" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="232.6" y="238" text-anchor="middle" class="pill">PRIMARY</text>
+  <text x="44" y="272" class="bTxt">Complete-month daily summation</text>
+  <text x="44" y="288" class="bTxt">Thom MLE Gamma SPI-1/3/6/12</text>
+  <text x="44" y="304" class="mTxt">~35–40 day source publication lag</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="30" y="326" width="244" height="100" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="30" y="326" width="244" height="4.5" rx="2.5" fill="#B4532A"/>
+  <text x="44" y="348" class="sec">THERMAL · 30M</text>
+  <text x="44" y="366" class="hBox">Landsat 8 + 9 C2 L2 (ST_B10)</text>
+  <rect x="206.0" y="338" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="234.0" y="350" text-anchor="middle" class="pill">OPT-IN</text>
+  <text x="44" y="384" class="bTxt">QA_PIXEL clear-sky LST (deg C)</text>
+  <text x="44" y="400" class="bTxt">Derives TCI &amp; Kogan VHI (0.5+0.5)</text>
+  <text x="44" y="416" class="mTxt">Archived in village_monthly_lst_sm</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="30" y="438" width="244" height="100" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="30" y="438" width="244" height="4.5" rx="2.5" fill="#6B3114"/>
+  <text x="44" y="460" class="sec">SAR RADAR · 10M</text>
+  <text x="44" y="478" class="hBox">Sentinel-1 IW VV Backscatter</text>
+  <rect x="206.0" y="450" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="234.0" y="462" text-anchor="middle" class="pill">OPT-IN</text>
+  <text x="44" y="496" class="bTxt">Angle-normalised sigma0 (dB)</text>
+  <text x="44" y="512" class="bTxt">Cloud-penetrating soil moisture</text>
+  <text x="44" y="528" class="mTxt">Derives SMI (p5–p95 envelope)</text>
+</g>
+
+  <!-- Column 2: Python Pipeline & GitHub Actions -->
+  <g filter="url(#softShadow)">
+  <rect x="310" y="102" width="248" height="134" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="310" y="102" width="248" height="4.5" rx="2.5" fill="#B4532A"/>
+  <text x="324" y="124" class="sec">GEE ADAPTER</text>
+  <text x="324" y="142" class="hBox">scripts/common/gee.py</text>
+  <rect x="490.0" y="114" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="518.0" y="126" text-anchor="middle" class="pill">FAST</text>
+  <text x="324" y="160" class="bTxt">Service account + local auth</text>
+  <text x="324" y="176" class="mTxt">features_bounds() small AOI box</text>
+  <text x="324" y="192" class="mTxt">run_batches(): 10x100 parallel</text>
+  <text x="324" y="208" class="mTxt">_ThreadLocalHttplib2 HTTP/1.1 fix</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="310" y="250" width="248" height="152" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="310" y="250" width="248" height="4.5" rx="2.5" fill="#D97706"/>
+  <text x="324" y="272" class="sec">INCREMENTAL ENGINE</text>
+  <text x="324" y="290" class="hBox">scripts/realtime/realtime_update.py</text>
+  <rect x="490.0" y="262" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="518.0" y="274" text-anchor="middle" class="pill">CORE</text>
+  <text x="324" y="308" class="bTxt">SPI drift self-check (MAE &lt; 0.05)</text>
+  <text x="324" y="324" class="mTxt">is_s2_provisional() mid-month sync</text>
+  <text x="324" y="340" class="mTxt">village_cdi.py (missing-safe fusion)</text>
+  <text x="324" y="356" class="bTxt">Rebuilds CSV, JSON &amp; GeoJSON</text>
+  <text x="324" y="372" class="bTxt">Writes honest latest_status.json</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="310" y="416" width="248" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="310" y="416" width="248" height="4.5" rx="2.5" fill="#6B3114"/>
+  <text x="324" y="438" class="sec">GITHUB ACTIONS AUTOMATION</text>
+  <text x="324" y="456" class="hBox">realtime_drought_sync &amp; keepalive</text>
+  <rect x="490.0" y="428" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="518.0" y="440" text-anchor="middle" class="pill">CI/CD</text>
+  <text x="324" y="474" class="bTxt">45 pytest parity/math checks</text>
+  <text x="324" y="490" class="mTxt">Cron: 11th &amp; 26th + 4-day ping</text>
+  <text x="324" y="506" class="bTxt">Commits manifests, zonal &amp; thermal</text>
+</g>
+
+  <!-- Column 3: Supabase -->
+  <g filter="url(#softShadow)">
+  <rect x="594" y="102" width="236" height="198" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="594" y="102" width="236" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <text x="608" y="124" class="sec">PUBLIC BUCKET</text>
+  <text x="608" y="142" class="hBox">Storage: drought-data (35.6 MB)</text>
+  <rect x="752.8" y="114" width="65.2" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="785.4" y="126" text-anchor="middle" class="pill">11 FILES</text>
+  <text x="608" y="160" class="mTxt">village_timeseries.json (26.1 MB)</text>
+  <text x="608" y="176" class="mTxt">latur_villages_latest.geojson</text>
+  <text x="608" y="192" class="mTxt">district_monthly &amp; tehsil_analytics</text>
+  <text x="608" y="208" class="mTxt">village_baselines &amp; zonal_latest</text>
+  <text x="608" y="224" class="mTxt">latest_status.json (CORS *)</text>
+  <text x="608" y="240" class="bTxt">Uploaded via publish_supabase.py</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="594" y="316" width="236" height="222" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="594" y="316" width="236" height="4.5" rx="2.5" fill="#8A3F17"/>
+  <text x="608" y="338" class="sec">POSTGRESQL 17.12 + POSTGIS</text>
+  <text x="608" y="356" class="hBox">RLS-Protected Relational DB (54 MB)</text>
+  <rect x="762.0" y="328" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="790.0" y="340" text-anchor="middle" class="pill">ACTIVE</text>
+  <text x="608" y="374" class="mTxt">public.villages (954 polygons)</text>
+  <text x="608" y="390" class="mTxt">public.village_monthly (125,928 rows)</text>
+  <text x="608" y="406" class="mTxt">public.pipeline_runs (audit log)</text>
+  <text x="608" y="422" class="bTxt">Policy: anon SELECT-only</text>
+  <text x="608" y="438" class="bTxt">Writes: service_role key only</text>
+  <text x="608" y="454" class="bTxt">4-day ping prevents Free Tier pause</text>
+</g>
+
+  <!-- Column 4: Vercel Frontend -->
+  <g filter="url(#softShadow)">
+  <rect x="864" y="102" width="226" height="198" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="864" y="102" width="226" height="4.5" rx="2.5" fill="#B4532A"/>
+  <text x="878" y="124" class="sec">NEXT.JS 14 ON VERCEL</text>
+  <text x="878" y="142" class="hBox">latur-drought.vercel.app</text>
+  <rect x="1022.0" y="114" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="1050.0" y="126" text-anchor="middle" class="pill">LIVE</text>
+  <text x="878" y="160" class="mTxt">dataSource.ts: live Storage fetch</text>
+  <text x="878" y="176" class="bTxt">Fallback: /public/data + chip warn</text>
+  <text x="878" y="192" class="mTxt">serverData.ts: /api/v1/* routes</text>
+  <text x="878" y="208" class="mTxt">/api/v1/status &amp; /realtime/validate</text>
+  <text x="878" y="224" class="mTxt">/api/v1/district-timeseries</text>
+</g>
+  <g filter="url(#softShadow)">
+  <rect x="864" y="316" width="226" height="222" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
+  <rect x="864" y="316" width="226" height="4.5" rx="2.5" fill="#D97706"/>
+  <text x="878" y="338" class="sec">INTERACTIVE GIS UI</text>
+  <text x="878" y="356" class="hBox">Leaflet · Recharts · Turf.js</text>
+  <rect x="1022.0" y="328" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
+  <text x="1050.0" y="340" text-anchor="middle" class="pill">UI</text>
+  <text x="878" y="374" class="bTxt">954-village choropleth &amp; timeline</text>
+  <text x="878" y="390" class="bTxt">Village Intelligence Drawer</text>
+  <text x="878" y="406" class="bTxt">Comparison Slider &amp; GIF Timelapse</text>
+  <text x="878" y="422" class="bTxt">Browser AOI polygon intersection</text>
+  <text x="878" y="438" class="bTxt">Area-weighted CDI &amp; CSV export</text>
+</g>
+
+  <!-- Animated Connections -->
+  <path d="M 274 152 L 308 152" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <path d="M 274 264 L 308 264" class="flowGold" marker-end="url(#arrGold)"/>
+  <path d="M 274 376 L 308 350" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 274 488 L 308 380" class="flowBrown" marker-end="url(#arrBrown)"/>
+
+  <path d="M 434 236 L 434 248" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 434 402 L 434 414" class="flowBrown" marker-end="url(#arrBrown)"/>
+
+  <path d="M 558 300 C 576 300, 576 200, 592 200" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <path d="M 558 340 C 576 340, 576 410, 592 410" class="flowBrown" marker-end="url(#arrBrown)"/>
+
+  <path d="M 830 200 L 862 200" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <path d="M 830 420 L 862 420" class="flowGold" marker-end="url(#arrGold)"/>
+  <path d="M 977 300 L 977 314" class="flowBrown" marker-end="url(#arrBrown)"/>
+
+  <!-- Footer -->
+  <text x="26" y="582" class="sub">Department of Geoinformatics, Shivaji University · Automated Near Real-Time Drought Platform · Zero Hard-Coded Fallbacks</text>
+</svg>

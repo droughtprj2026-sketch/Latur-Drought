@@ -51,20 +51,21 @@ Python ingests multi-sensor satellite and precipitation products from **Google E
 
 ## System Architecture
 
-```text
-Google Earth Engine (Sentinel-2, CHIRPS Daily, Landsat 8/9, Sentinel-1 VV)
-        |
-        |  scripts/realtime/realtime_update.py   (scheduled GitHub Action, incremental)
-        v
-History Tables (CSV) --> SPI-1/3/6/12, VCI/TCI/SMI/VHI, CDI --> JSON / GeoJSON Artifacts
-        |
-        |  scripts/realtime/publish_supabase.py
-        v
-Supabase: Public Storage Bucket `drought-data` + Postgres (`villages`, `village_monthly`, `pipeline_runs`)
-        |
-        v
-Next.js App (API routes + Leaflet + Recharts) deployed at https://latur-drought.vercel.app/
-```
+<p align="center">
+  <img src="docs/assets/system_architecture.svg" alt="System Architecture: Google Earth Engine, Python Incremental Engine, Supabase Storage & Postgres, and Vercel Next.js Dashboard" width="100%"/>
+</p>
+
+## Full-Stack Pipeline & Request Flowchart
+
+<p align="center">
+  <img src="docs/assets/fullstack_flowchart.svg" alt="Full-Stack Flowchart: Automated Ingestion Pipeline and Live Dashboard Data Flow" width="100%"/>
+</p>
+
+## GIS & Remote Sensing Methodology
+
+<p align="center">
+  <img src="docs/assets/gis_methodology.svg" alt="GIS & Remote Sensing Drought Index Methodology: CHIRPS SPI, Sentinel-2 NDVI/VCI/NSMI, Landsat/S1 Thermal & Radar, and Missing-Safe CDI Fusion" width="100%"/>
+</p>
 
 ### Repository Layout
 
