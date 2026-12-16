@@ -1,38 +1,41 @@
 # Near Real-Time Drought Monitoring System — Latur District, Marathwada
 
 <p align="center">
-  <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0b6e6e?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Dashboard"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/ci.yml?branch=main&label=CI%20Build%20%26%20Tests&style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Build & Tests"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/realtime_drought_sync.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/realtime_drought_sync.yml?branch=main&label=Realtime%20Pipeline&style=for-the-badge&logo=googleearthengine&logoColor=white" alt="Realtime Pipeline"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/docs.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/docs.yml?branch=main&label=MkDocs%20Build&style=for-the-badge&logo=materialformkdocs&logoColor=white" alt="MkDocs Build"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/deploy.yml?branch=main&label=Vercel%20Deploy&style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel Deploy"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/supabase_keepalive.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/supabase_keepalive.yml?branch=main&label=Supabase%20Keepalive&style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase Keepalive"/></a>
+  <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0B6E6E?style=for-the-badge&labelColor=2C1810&logo=vercel&logoColor=white" alt="Live Dashboard"/></a>
+  <a href="https://droughtprj2026-sketch.github.io/Latur-Drought/"><img src="https://img.shields.io/badge/Docs%20Portal-GitHub%20Pages%20%C2%B7%20MkDocs-526CFE?style=for-the-badge&labelColor=2C1810&logo=githubpages&logoColor=white" alt="GitHub Pages Documentation Portal"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/ci.yml?branch=main&label=CI%20Build%20%26%20Tests&style=for-the-badge&labelColor=2C1810&logo=githubactions&logoColor=white" alt="CI Build & Tests"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/realtime_drought_sync.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/realtime_drought_sync.yml?branch=main&label=Realtime%20Pipeline&style=for-the-badge&labelColor=2C1810&logo=googleearthengine&logoColor=white" alt="Realtime Pipeline"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/docs.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/docs.yml?branch=main&label=Docs%20Build&style=for-the-badge&labelColor=2C1810&logo=materialformkdocs&logoColor=white" alt="Docs Build"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/deploy.yml?branch=main&label=Vercel%20Deploy&style=for-the-badge&labelColor=2C1810&logo=vercel&logoColor=white" alt="Vercel Deploy"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/supabase_keepalive.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/supabase_keepalive.yml?branch=main&label=Supabase%20Keepalive&style=for-the-badge&labelColor=2C1810&logo=supabase&logoColor=white" alt="Supabase Keepalive"/></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+"/>
-  <img src="https://img.shields.io/badge/Google%20Earth%20Engine-Active-4285F4?style=flat-square&logo=googleearthengine&logoColor=white" alt="Google Earth Engine"/>
-  <img src="https://img.shields.io/badge/SciPy%20%7C%20NumPy%20%7C%20Pandas-Science-013243?style=flat-square&logo=scipy&logoColor=white" alt="SciPy Stack"/>
-  <img src="https://img.shields.io/badge/GeoPandas%20%7C%20Rasterio-Spatial-139C5A?style=flat-square" alt="Geospatial Python"/>
-  <img src="https://img.shields.io/badge/Next.js-14.2-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 14.2"/>
-  <img src="https://img.shields.io/badge/React-18.3-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 18.3"/>
-  <img src="https://img.shields.io/badge/TypeScript-5.4-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.4"/>
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
-  <img src="https://img.shields.io/badge/Leaflet-1.9-199900?style=flat-square&logo=leaflet&logoColor=white" alt="Leaflet"/>
-  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"/>
+  <img src="https://img.shields.io/badge/Google%20Earth%20Engine-Active-4285F4?style=for-the-badge&labelColor=2C1810&logo=googleearthengine&logoColor=white" alt="Google Earth Engine"/>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&labelColor=2C1810&logo=python&logoColor=white" alt="Python 3.11+"/>
+  <img src="https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&labelColor=2C1810&logo=numpy&logoColor=white" alt="NumPy"/>
+  <img src="https://img.shields.io/badge/Pandas-2.2%2B-150458?style=for-the-badge&labelColor=2C1810&logo=pandas&logoColor=white" alt="Pandas"/>
+  <img src="https://img.shields.io/badge/SciPy-Thom%20MLE-0B6E6E?style=for-the-badge&labelColor=2C1810&logo=scipy&logoColor=white" alt="SciPy"/>
+  <img src="https://img.shields.io/badge/Rasterio%20%26%20GeoPandas-Spatial%20ETL-139C5A?style=for-the-badge&labelColor=2C1810&logo=gdal&logoColor=white" alt="Rasterio and GeoPandas"/>
+  <img src="https://img.shields.io/badge/Next.js-14.2-111827?style=for-the-badge&labelColor=2C1810&logo=nextdotjs&logoColor=white" alt="Next.js 14.2"/>
+  <img src="https://img.shields.io/badge/React-18.3-0284C7?style=for-the-badge&labelColor=2C1810&logo=react&logoColor=white" alt="React 18.3"/>
+  <img src="https://img.shields.io/badge/TypeScript-5.4-3178C6?style=for-the-badge&labelColor=2C1810&logo=typescript&logoColor=white" alt="TypeScript 5.4"/>
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-0891B2?style=for-the-badge&labelColor=2C1810&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3.4"/>
+  <img src="https://img.shields.io/badge/Leaflet-1.9%20WebGIS-199900?style=for-the-badge&labelColor=2C1810&logo=leaflet&logoColor=white" alt="Leaflet"/>
+  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Storage-3ECF8E?style=for-the-badge&labelColor=2C1810&logo=supabase&logoColor=white" alt="Supabase"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-PostGIS%20%2B%20RLS-336791?style=for-the-badge&labelColor=2C1810&logo=postgresql&logoColor=white" alt="PostgreSQL PostGIS"/>
 </p>
 
 <p align="center">
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Pytest-45%20passed-2ea44f?style=flat-square&logo=pytest&logoColor=white" alt="Pytest 45 passed"/></a>
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Next.js%20Build-Passing-2ea44f?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js Build Passing"/></a>
-  <a href="config/composite.yaml"><img src="https://img.shields.io/badge/Formula-cdi--v2026.12-d97706?style=flat-square" alt="Formula cdi-v2026.12"/></a>
-  <a href="data/vector/latur_villages.geojson"><img src="https://img.shields.io/badge/Coverage-954%20Villages%20%C2%B7%202016--2026-8b5e34?style=flat-square" alt="Coverage"/></a>
-  <a href="mkdocs.yml"><img src="https://img.shields.io/badge/Docs-MkDocs%20Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white" alt="MkDocs Material"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Releases-v2026.12%20(5%20Bundles)-b4532a?style=flat-square" alt="Releases"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/droughtprj2026-sketch/Latur-Drought?style=flat-square&color=d97706&label=Open%20Science%20Issues" alt="Open Issues"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/droughtprj2026-sketch/Latur-Drought?style=flat-square&color=0b6e6e&label=Resolved%20Issues" alt="Closed Issues"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20Code%20%7C%20Team%20IP%20Methodology-6b3114?style=flat-square" alt="License"/></a>
-  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant%202.1-6b3114?style=flat-square" alt="Code of Conduct"/></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Pytest-45%20Passed-2EA44F?style=for-the-badge&labelColor=2C1810&logo=pytest&logoColor=white" alt="Pytest 45 Passed"/></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Next.js%20Build-Passing-2EA44F?style=for-the-badge&labelColor=2C1810&logo=nextdotjs&logoColor=white" alt="Next.js Build Passing"/></a>
+  <a href="config/composite.yaml"><img src="https://img.shields.io/badge/CDI%20Formula-cdi--v2026.12-D97706?style=for-the-badge&labelColor=2C1810&logo=yaml&logoColor=white" alt="CDI Formula"/></a>
+  <a href="data/vector/latur_villages.geojson"><img src="https://img.shields.io/badge/Coverage-954%20Villages%20%C2%B7%202016--2026-8B5E34?style=for-the-badge&labelColor=2C1810&logo=openstreetmap&logoColor=white" alt="Coverage 954 Villages"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Releases-v2026.12%20(5%20Bundles)-B4532A?style=for-the-badge&labelColor=2C1810&logo=github&logoColor=white" alt="Scientific Releases"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/droughtprj2026-sketch/Latur-Drought?style=for-the-badge&labelColor=2C1810&color=D97706&logo=github&logoColor=white&label=Open%20Issues" alt="Open Issues"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/droughtprj2026-sketch/Latur-Drought?style=for-the-badge&labelColor=2C1810&color=0B6E6E&logo=github&logoColor=white&label=Resolved%20Issues" alt="Resolved Issues"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20Code%20%7C%20Team%20IP%20Methodology-6B3114?style=for-the-badge&labelColor=2C1810&logo=creativecommons&logoColor=white" alt="License"/></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant%202.1-6B3114?style=for-the-badge&labelColor=2C1810&logo=contributorcovenant&logoColor=white" alt="Code of Conduct"/></a>
 </p>
 
 <p align="center">
@@ -156,6 +159,7 @@ Curated PG deliverables are published as separate GitHub Releases (excluding tem
 
 | Document | Contents |
 |---|---|
+| [Docs Portal (GitHub Pages)](https://droughtprj2026-sketch.github.io/Latur-Drought/) | Published MkDocs Material scientific documentation portal |
 | [PIPELINE.md](PIPELINE.md) | End-to-end ingestion, scoring, and publishing stages |
 | [RUN.md](RUN.md) | CLI commands for updates, backfill, rescoring, and figure generation |
 | [DEVELOPER.md](DEVELOPER.md) | Code architecture, data model, and change guidelines |
