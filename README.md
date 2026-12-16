@@ -84,11 +84,29 @@ To read from Supabase instead of the snapshot, copy `.env.example` to `frontend/
 | [docs/DATA_ACCURACY_AUDIT.md](docs/DATA_ACCURACY_AUDIT.md) | verified findings, known data defects, open issues |
 | [baseline_drought_architecture.md](baseline_drought_architecture.md) | baseline / anomaly definitions |
 | [AGENTS.md](AGENTS.md) | rules for coding agents |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | contributor setup, scientific rules, and PR checklist |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | community standards and reporting contacts |
+| [SECURITY.md](SECURITY.md) | credential rules and vulnerability disclosure |
 | [CHANGELOG.md](CHANGELOG.md) | what changed |
+| [CITATION.cff](CITATION.cff) | academic citation metadata |
+
+## Releases & Scientific Deliverables
+
+Curated PG deliverables are published as separate GitHub Releases:
+
+* [`v2026.12-plots`](https://github.com/droughtprj2026-sketch/Latur-Drought/releases/tag/v2026.12-plots) — analytical plots, correlation/heatmap atlases, spatial maps, and statistical CSV/JSON tables
+* [`v2026.12-shapefiles`](https://github.com/droughtprj2026-sketch/Latur-Drought/releases/tag/v2026.12-shapefiles) — Latur district, tehsil, and 954-village ESRI Shapefiles (`.shp`) and GeoJSON boundaries
+* [`v2026.12-data`](https://github.com/droughtprj2026-sketch/Latur-Drought/releases/tag/v2026.12-data) — derived 2016–2026 village/tehsil/district index datasets, SPI tables, and YAML formulas
+* [`v2026.12-gifs`](https://github.com/droughtprj2026-sketch/Latur-Drought/releases/tag/v2026.12-gifs) — spatio-temporal drought evolution GIF animations
+* [`v2026.12-docs`](https://github.com/droughtprj2026-sketch/Latur-Drought/releases/tag/v2026.12-docs) — methodology proofs, validation reports, and accuracy audit documentation
+
+## Contributing
+
+Contributions to both the operational pipeline/dashboard and the open scientific audit tasks (Issues `#15`–`#20`) are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening a pull request.
 
 ## Status and limits
 
 Read [docs/DATA_ACCURACY_AUDIT.md](docs/DATA_ACCURACY_AUDIT.md) before using results. In short: the SPI/CDI
-arithmetic is reproducible, but EVI is saturated at source, rainfall is sampled on a ~5 km grid, SPI is
-calibrated on about 10 years, the thermal and soil-moisture indices have not yet been validated against ground
-data, and the live Earth Engine fetch has not been run in this repository's CI.
+arithmetic is reproducible and live Earth Engine + Supabase ingestion is verified in CI (`cdi-v2026.12`),
+but historical EVI is saturated at source, historical rainfall is sampled on a ~5 km grid, SPI is calibrated
+on about 10 years, and the thermal/soil-moisture indices have not yet been validated against ground data.

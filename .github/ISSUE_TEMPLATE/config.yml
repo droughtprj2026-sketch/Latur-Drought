@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Drought Dashboard
+    url: https://latur-drought.vercel.app/
+    about: Inspect current Latur District maps, village time series, and pipeline status
+  - name: Scientific Releases (Plots, Shapefiles, Data, GIFs, Docs)
+    url: https://github.com/droughtprj2026-sketch/Latur-Drought/releases
+    about: Download curated PG deliverables (plots, ESRI shapefiles, datasets, GIFs, and reports)
