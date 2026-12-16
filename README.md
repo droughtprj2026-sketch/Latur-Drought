@@ -1,4 +1,12 @@
-# Near Real-Time Drought Monitoring System — Latur District, Marathwada
+<p align="center">
+  <img src="docs/assets/nrtdms_logo.svg" alt="NRTDMS — Latur District, Marathwada" width="100%"/>
+</p>
+
+# NRTDMS — Latur District, Marathwada
+
+<p align="center">
+  <strong>Near Real-Time Drought Monitoring System</strong> · <em>Department of Geoinformatics, Shivaji University</em>
+</p>
 
 <p align="center">
   <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0b6e6e?style=flat-square&logo=vercel&logoColor=white" alt="Live Dashboard"/></a>

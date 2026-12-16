@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">NRTDMS — Latur District, Marathwada Logo</title>
+  <desc id="logo-desc">Minimalist geoinformatics emblem and wordmark for the Near Real-Time Drought Monitoring System, Latur District, Marathwada, Department of Geoinformatics, Shivaji University.</desc>
+  <defs>
+    <linearGradient id="bg-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF9F0"/>
+      <stop offset="55%" stop-color="#F7EDD6"/>
+      <stop offset="100%" stop-color="#EFE0BE"/>
+    </linearGradient>
+    <linearGradient id="hex-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2DFBA"/>
+    </linearGradient>
+    <linearGradient id="latur-fill" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B4532A"/>
+    </linearGradient>
+    <linearGradient id="gold-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B6E6E"/>
+      <stop offset="42%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#C9A96E" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#5C2D14" flood-opacity="0.10"/>
+    </filter>
+    <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.85" fill="#B69868" opacity="0.30"/>
+    </pattern>
+    <style>
+      .kicker { font: 700 11.5px "Segoe UI", ui-sans-serif, system-ui, sans-serif; letter-spacing: 1.8px; fill: #0B6E6E; }
+      .brand { font: 800 32px "Segoe UI", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.4px; fill: #3D1C0A; }
+      .brand-dash { font: 700 30px "Segoe UI", ui-sans-serif, system-ui, sans-serif; fill: #B4532A; }
+      .brand-sub { font: 700 28px "Segoe UI", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.2px; fill: #7C3616; }
+      .inst { font: 600 13px "Segoe UI", ui-sans-serif, system-ui, sans-serif; fill: #6E5238; }
+      .chip-txt { font: 600 11.5px "Segoe UI", ui-sans-serif, system-ui, sans-serif; fill: #4A2814; }
+    </style>
+  </defs>
+
+  <!-- Card frame -->
+  <rect x="4" y="4" width="912" height="212" rx="20" fill="url(#bg-card)" stroke="#C9A96E" stroke-width="1.5" filter="url(#soft-shadow)"/>
+  <rect x="4" y="4" width="912" height="212" rx="20" fill="url(#grid-dots)"/>
+  <rect x="12" y="12" width="896" height="196" rx="14" fill="none" stroke="#DFC79C" stroke-width="0.9"/>
+
+  <!-- Subtle corner survey brackets -->
+  <path d="M 24 38 L 24 24 L 38 24 M 882 24 L 896 24 L 896 38 M 24 182 L 24 196 L 38 196 M 882 196 L 896 196 L 896 182" fill="none" stroke="#A67C46" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Emblem Group -->
+  <g transform="translate(0,0)">
+    <!-- Outer subtle orbit ring -->
+    <circle cx="118" cy="110" r="82" fill="none" stroke="#C9A96E" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.8"/>
+
+    <!-- Animated orbital telemetry arc -->
+    <g>
+      <path d="M 118 28 A 82 82 0 0 1 197 90" fill="none" stroke="#0B6E6E" stroke-width="2.2" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 118 110" to="360 118 110" dur="18s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Minimalist hexagon survey medallion -->
+    <polygon points="118,41 178,75.5 178,144.5 118,179 58,144.5 58,75.5" fill="url(#hex-fill)" stroke="#8B5E34" stroke-width="1.8" filter="url(#soft-shadow)"/>
+    <polygon points="118,48 172,79 172,141 118,172 64,141 64,79" fill="none" stroke="#D9C194" stroke-width="0.9"/>
+
+    <!-- Minimalist reticle axes inside hex -->
+    <line x1="118" y1="53" x2="118" y2="167" stroke="#D5BC8E" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <line x1="69" y1="110" x2="167" y2="110" stroke="#D5BC8E" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+    <!-- True projected Latur District silhouette -->
+    <path d="M 97.0,136.4 L 90.9,134.8 L 89.3,134.9 L 89.4,133.8 L 90.3,133.8 L 90.4,133.4 L 88.9,131.7 L 87.0,132.2 L 87.0,133.3 L 86.1,133.7 L 85.1,131.1 L 83.7,131.4 L 81.6,130.0 L 81.7,124.7 L 82.6,123.7 L 83.2,121.1 L 82.1,121.1 L 81.9,119.8 L 83.4,118.9 L 84.2,117.4 L 84.4,113.9 L 82.0,113.1 L 82.3,109.5 L 80.0,111.4 L 79.1,110.4 L 77.4,110.2 L 76.0,109.1 L 77.6,106.2 L 80.7,107.0 L 80.3,103.8 L 80.9,103.6 L 79.7,102.6 L 80.3,101.8 L 79.7,101.6 L 79.7,99.7 L 81.2,98.5 L 81.5,95.8 L 82.6,95.7 L 84.0,96.5 L 84.8,96.1 L 86.0,96.8 L 86.7,96.5 L 88.1,98.0 L 89.8,98.2 L 89.4,96.1 L 89.9,94.2 L 92.6,92.7 L 94.5,92.4 L 95.3,91.4 L 96.3,92.8 L 97.8,93.7 L 99.7,92.2 L 100.1,90.3 L 100.9,90.2 L 101.6,90.7 L 101.3,91.3 L 102.4,91.1 L 102.2,91.8 L 103.7,92.5 L 104.9,88.6 L 107.8,88.5 L 108.3,89.3 L 107.9,90.4 L 109.2,90.8 L 109.5,91.5 L 111.1,91.4 L 111.3,90.3 L 109.9,89.5 L 111.3,87.2 L 115.1,86.6 L 114.4,82.8 L 115.2,82.6 L 115.8,81.0 L 118.4,80.9 L 118.8,79.4 L 120.9,79.2 L 122.5,78.2 L 124.0,78.7 L 124.0,77.8 L 124.5,77.4 L 124.7,77.8 L 125.0,76.9 L 127.7,76.3 L 134.1,77.0 L 135.4,81.7 L 138.8,81.1 L 139.1,84.6 L 138.0,86.6 L 138.2,87.7 L 139.5,87.9 L 139.8,87.4 L 145.0,86.7 L 144.8,85.7 L 145.2,85.6 L 146.0,86.5 L 147.8,86.3 L 149.1,87.4 L 147.9,88.1 L 146.5,87.9 L 146.2,90.4 L 149.4,90.4 L 150.4,91.4 L 150.4,92.1 L 154.6,93.1 L 154.7,95.2 L 154.1,96.4 L 156.5,97.7 L 155.6,99.7 L 154.5,99.7 L 153.0,101.4 L 153.3,102.3 L 155.1,103.0 L 154.6,104.7 L 153.6,104.7 L 154.4,107.1 L 154.0,107.7 L 152.8,107.6 L 152.1,108.7 L 152.0,109.6 L 153.0,110.9 L 151.6,111.2 L 151.0,112.5 L 151.7,112.5 L 151.0,114.2 L 150.4,114.9 L 149.7,114.5 L 149.5,114.9 L 150.6,117.5 L 149.4,117.8 L 147.7,117.2 L 147.4,118.9 L 145.8,120.6 L 146.0,122.2 L 145.4,122.2 L 145.2,122.9 L 142.0,123.7 L 143.4,125.7 L 142.9,126.7 L 139.6,127.1 L 138.8,126.4 L 138.6,125.5 L 137.3,124.8 L 136.6,125.3 L 136.6,126.5 L 134.9,126.4 L 134.2,124.2 L 133.2,124.0 L 131.2,124.4 L 130.6,126.7 L 129.7,126.5 L 129.0,127.5 L 129.8,128.4 L 128.8,129.4 L 131.5,130.1 L 132.3,131.0 L 132.0,131.7 L 130.8,132.1 L 131.2,133.8 L 130.7,134.7 L 131.6,134.8 L 131.3,135.2 L 128.5,135.6 L 127.8,137.6 L 128.4,138.8 L 128.8,144.5 L 127.5,144.3 L 126.2,146.0 L 123.0,145.6 L 122.4,145.9 L 122.4,146.9 L 120.7,146.5 L 120.6,147.7 L 119.6,147.6 L 118.2,147.2 L 117.7,145.5 L 115.6,145.6 L 114.4,144.3 L 110.7,144.2 L 111.3,142.3 L 110.7,142.2 L 110.7,140.7 L 111.8,140.4 L 111.0,138.5 L 105.5,137.7 L 106.1,135.4 L 105.1,135.8 L 103.7,135.5 L 103.5,136.6 L 102.5,135.9 L 101.8,136.3 L 100.8,135.9 L 98.6,136.5 L 98.5,134.5 L 97.8,134.4 L 97.5,136.2 L 97.0,136.4 Z M 160.0,106.2 L 159.6,106.9 L 158.2,107.1 L 157.8,106.0 L 158.4,104.4 L 159.6,105.0 L 159.4,105.5 L 160.0,106.2 Z" fill="url(#latur-fill)" fill-opacity="0.90" stroke="#5C2810" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- Telemetry beacon pulse at Latur hub -->
+    <circle cx="113" cy="113" r="3.4" fill="#0B6E6E" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="113" cy="113" r="4" fill="none" stroke="#0B6E6E" stroke-width="1.5">
+      <animate attributeName="r" values="4;15" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 3 Minimalist Monoline Nodes (Satellite / Rain / Vegetation) -->
+    <!-- Node 1: Minimalist Satellite (top-right) -->
+    <g transform="translate(178, 52)">
+      <circle cx="0" cy="0" r="14" fill="#FCF8EE" stroke="#0B6E6E" stroke-width="1.5"/>
+      <path d="M -5 -1 L -1 -5 M 1 5 L 5 1 M -2 2 L 2 -2 M -7 -4 L -3 -8 L 0 -5 M 4 7 L 8 3 L 5 0" fill="none" stroke="#0B6E6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M -6 4 A 6 6 0 0 0 -1 7" fill="none" stroke="#0B6E6E" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Node 2: Minimalist Raindrop / CHIRPS (bottom-left) -->
+    <g transform="translate(52, 152)">
+      <circle cx="0" cy="0" r="14" fill="#FCF8EE" stroke="#2563EB" stroke-width="1.5"/>
+      <path d="M 0 -6.5 C -4 -1 -5.2 1.2 -5.2 3.3 A 5.2 5.2 0 0 0 5.2 3.3 C 5.2 1.2 4 -1 0 -6.5 Z" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Node 3: Minimalist Leaf / Vegetation NDVI (bottom-right) -->
+    <g transform="translate(184, 152)">
+      <circle cx="0" cy="0" r="14" fill="#FCF8EE" stroke="#15803D" stroke-width="1.5"/>
+      <path d="M -5 5 C -5 -2 0 -6 6 -6 C 6 0 2 5 -5 5 Z M -5 5 L 2 -2" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Right Wordmark & Minimalist Tech Strip -->
+  <g transform="translate(232, 0)">
+    <text x="0" y="54" class="kicker">NEAR REAL-TIME DROUGHT MONITORING SYSTEM</text>
+    <text x="0" y="96"><tspan class="brand">NRTDMS</tspan><tspan class="brand-dash"> — </tspan><tspan class="brand-sub">Latur District, Marathwada</tspan></text>
+
+    <!-- Hairline gradient rule -->
+    <rect x="0" y="112" width="640" height="2.2" rx="1.1" fill="url(#gold-rule)"/>
+
+    <text x="0" y="136" class="inst">Department of Geoinformatics, Shivaji University · 954 Revenue Villages · 10 Tehsils</text>
+
+    <!-- Minimalist Icon Feature Pills -->
+    <!-- Pill 1: Multi-Sensor EO -->
+    <g transform="translate(0, 154)">
+      <rect x="0" y="0" width="144" height="32" rx="8" fill="#FFFDF8" stroke="#D3B88C" stroke-width="1.1"/>
+      <g transform="translate(16, 16)" stroke="#0B6E6E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="0" r="3"/>
+        <path d="M -5.5 -4.5 A 7.5 7.5 0 0 0 -5.5 4.5 M 5.5 -4.5 A 7.5 7.5 0 0 1 5.5 4.5"/>
+      </g>
+      <text x="31" y="20" class="chip-txt">Sentinel · Landsat</text>
+    </g>
+
+    <!-- Pill 2: CHIRPS SPI -->
+    <g transform="translate(154, 154)">
+      <rect x="0" y="0" width="138" height="32" rx="8" fill="#FFFDF8" stroke="#D3B88C" stroke-width="1.1"/>
+      <g transform="translate(16, 16)" stroke="#2563EB" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 0 -5.5 C -3 -1 -4 1 -4 2.8 A 4 4 0 0 0 4 2.8 C 4 1 3 -1 0 -5.5 Z"/>
+      </g>
+      <text x="29" y="20" class="chip-txt">CHIRPS SPI-1..12</text>
+    </g>
+
+    <!-- Pill 3: Transparent CDI -->
+    <g transform="translate(302, 154)">
+      <rect x="0" y="0" width="146" height="32" rx="8" fill="#FFFDF8" stroke="#D3B88C" stroke-width="1.1"/>
+      <g transform="translate(16, 16)" stroke="#B4532A" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="0,-6 5.5,-3 5.5,3 0,6 -5.5,3 -5.5,-3"/>
+        <circle cx="0" cy="0" r="1.5" fill="#B4532A"/>
+      </g>
+      <text x="30" y="20" class="chip-txt">CDI (cdi-v2026.12)</text>
+    </g>
+
+    <!-- Pill 4: Live WebGIS -->
+    <g transform="translate(458, 154)">
+      <rect x="0" y="0" width="152" height="32" rx="8" fill="#FFFDF8" stroke="#D3B88C" stroke-width="1.1"/>
+      <g transform="translate(16, 16)" stroke="#15803D" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="-6,-2 -2,-5 2,-2 6,-5 6,3 2,6 -2,3 -6,6"/>
+      </g>
+      <text x="30" y="20" class="chip-txt">Supabase · Next.js</text>
+    </g>
+  </g>
+</svg>
