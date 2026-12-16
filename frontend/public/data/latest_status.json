@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-09T14:51:19+00:00",
+  "generated_at": "2026-12-16T05:06:18+00:00",
   "monitoring_status": "degraded",
   "sentinel2": {
     "latest_observation_date": "2026-12-15",
     "latest_period_id": "2026-12",
     "cloud_percentage": null,
-    "last_successful_update": "2026-12-07T11:33:11+00:00",
+    "last_successful_update": "2026-12-16T05:02:45+00:00",
     "status": "success"
   },
   "chirps": {
@@ -32,7 +32,7 @@
   "thermal": {
     "in_active_formula": false,
     "months": 2,
-    "first": "2026-10",
+    "first": "2026-09",
     "last": "2026-11",
     "last_lst": "2026-11",
     "last_vv": "2026-11",
@@ -47,7 +47,7 @@
   },
   "synthetic_input": false,
   "pipeline_run": {
-    "started_at": "2026-12-09T14:47:34+00:00",
+    "started_at": "2026-12-16T05:02:03+00:00",
     "ok": true,
     "steps": [
       {
@@ -58,12 +58,12 @@
       {
         "name": "spi-self-check",
         "status": "ok",
-        "detail": "SPI1 mae=0.0003, SPI3 mae=0.0003, SPI6 mae=0.0002, SPI12 mae=0.0002"
+        "detail": "SPI1 mae=0.0003, SPI3 mae=0.0003, SPI6 mae=0.0003, SPI12 mae=0.0002"
       },
       {
         "name": "targets",
         "status": "ok",
-        "detail": "['2026-10', '2026-11', '2026-12']"
+        "detail": "['2026-09', '2026-11', '2026-12']"
       },
       {
         "name": "earth-engine",
@@ -71,17 +71,12 @@
         "detail": "954 village polygons"
       },
       {
-        "name": "thermal 2026-10",
+        "name": "thermal 2026-09",
         "status": "ok",
         "detail": "LST (Landsat) + VV (Sentinel-1) for 954 villages"
       },
       {
-        "name": "chirps 2026-10",
-        "status": "ok",
-        "detail": "rain appended"
-      },
-      {
-        "name": "rescore 2026-10",
+        "name": "rescore 2026-09",
         "status": "ok",
         "detail": "existing month re-scored with newly arrived inputs"
       },
@@ -96,6 +91,11 @@
         "detail": "LST (Landsat) + VV (Sentinel-1) for 954 villages"
       },
       {
+        "name": "sentinel2-refresh 2026-11",
+        "status": "ok",
+        "detail": "scenes=18, scored=954/954"
+      },
+      {
         "name": "chirps 2026-12",
         "status": "skipped",
         "detail": "month not fully published"
@@ -106,9 +106,14 @@
         "detail": "LST/soil moisture not fully published"
       },
       {
+        "name": "sentinel2-refresh 2026-12",
+        "status": "ok",
+        "detail": "scenes=10, scored=954/954"
+      },
+      {
         "name": "rebuild",
         "status": "ok",
-        "detail": "latest scored period 2026-12; zonal_latest.json: ndvi None, evi None, nsmi None, lst 2026-11, vv 2026-11"
+        "detail": "latest scored period 2026-12; zonal_latest.json: ndvi 2026-12, evi 2026-12, nsmi 2026-12, lst 2026-11, vv 2026-11"
       },
       {
         "name": "publish-supabase",
@@ -117,8 +122,10 @@
       }
     ],
     "ingested": [
-      "2026-10"
+      "2026-09",
+      "2026-11",
+      "2026-12"
     ],
-    "finished_at": "2026-12-09T14:51:19+00:00"
+    "finished_at": "2026-12-16T05:06:18+00:00"
   }
 }
