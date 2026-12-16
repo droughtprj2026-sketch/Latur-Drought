@@ -2,9 +2,10 @@ name: Near-real-time drought update
 
 on:
   schedule:
-    # Daily. The job is incremental and cheap when nothing is due, and a daily schedule means a transient
-    # Earth Engine failure is retried the next day and a newly completed month is picked up promptly.
-    - cron: '17 2 * * *'
+    # Twice monthly (~93% fewer Actions minutes than daily):
+    #   - 11th: picks up CHIRPS (~35-40d lag) + thermal (7d lag) + finalizes prior month Sentinel-2
+    #   - 26th: last week of the month, refreshes current month Sentinel-2 + dashboard
+    - cron: '17 2 11,26 * *'
   workflow_dispatch:
     inputs:
       period:
@@ -38,6 +39,20 @@ jobs:
 
       - name: Pipeline regression tests
         run: python -m pytest scripts/tests -q
+
+      - name: Keep Supabase awake
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            curl -fsS -o /dev/null \
+              -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+              "${SUPABASE_URL%/}/rest/v1/villages?select=polygon_id&limit=1" \
+              && echo "Supabase Postgres ping ok" || echo "::warning::Supabase keep-alive ping failed"
+          fi
 
       - name: Check Earth Engine credentials
         env:

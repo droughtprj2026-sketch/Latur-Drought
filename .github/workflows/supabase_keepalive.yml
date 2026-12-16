@@ -1,0 +1,30 @@
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # Supabase Free Tier pauses after 7 days of Postgres inactivity.
+    # A 4-day lightweight REST ping keeps Postgres active (~5s/run, <1 min/month)
+    # without running the heavy GEE pipeline.
+    - cron: '0 3 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping Supabase Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY not set; skipping."
+            exit 0
+          fi
+          curl -fsS -o /dev/null \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/villages?select=polygon_id&limit=1"
+          echo "Supabase Postgres ping ok"
