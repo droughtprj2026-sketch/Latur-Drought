@@ -27,15 +27,16 @@
 </p>
 
 <p align="center">
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Pytest-45%20Passed-2EA44F?style=for-the-badge&labelColor=2C1810&logo=pytest&logoColor=white" alt="Pytest 45 Passed"/></a>
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Next.js%20Build-Passing-2EA44F?style=for-the-badge&labelColor=2C1810&logo=nextdotjs&logoColor=white" alt="Next.js Build Passing"/></a>
-  <a href="config/composite.yaml"><img src="https://img.shields.io/badge/CDI%20Formula-cdi--v2026.12-D97706?style=for-the-badge&labelColor=2C1810&logo=yaml&logoColor=white" alt="CDI Formula"/></a>
-  <a href="data/vector/latur_villages.geojson"><img src="https://img.shields.io/badge/Coverage-954%20Villages%20%C2%B7%202016--2026-8B5E34?style=for-the-badge&labelColor=2C1810&logo=openstreetmap&logoColor=white" alt="Coverage 954 Villages"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Releases-v2026.12%20(5%20Bundles)-B4532A?style=for-the-badge&labelColor=2C1810&logo=github&logoColor=white" alt="Scientific Releases"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/droughtprj2026-sketch/Latur-Drought?style=for-the-badge&labelColor=2C1810&color=D97706&logo=github&logoColor=white&label=Open%20Issues" alt="Open Issues"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/droughtprj2026-sketch/Latur-Drought?style=for-the-badge&labelColor=2C1810&color=0B6E6E&logo=github&logoColor=white&label=Resolved%20Issues" alt="Resolved Issues"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20Code%20%7C%20Team%20IP%20Methodology-6B3114?style=for-the-badge&labelColor=2C1810&logo=creativecommons&logoColor=white" alt="License"/></a>
-  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant%202.1-6B3114?style=for-the-badge&labelColor=2C1810&logo=contributorcovenant&logoColor=white" alt="Code of Conduct"/></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Pytest-45%20passed-2ea44f?style=flat-square&logo=pytest&logoColor=white" alt="Pytest 45 passed"/></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Next.js%20Build-Passing-2ea44f?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js Build Passing"/></a>
+  <a href="config/composite.yaml"><img src="https://img.shields.io/badge/Formula-cdi--v2026.12-d97706?style=flat-square" alt="Formula cdi-v2026.12"/></a>
+  <a href="data/vector/latur_villages.geojson"><img src="https://img.shields.io/badge/Coverage-954%20Villages%20%C2%B7%202016--2026-8b5e34?style=flat-square" alt="Coverage"/></a>
+  <a href="https://droughtprj2026-sketch.github.io/Latur-Drought/"><img src="https://img.shields.io/badge/Docs-MkDocs%20Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white" alt="MkDocs Material"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Releases-v2026.12%20(5%20Bundles)-b4532a?style=flat-square" alt="Releases"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/droughtprj2026-sketch/Latur-Drought?style=flat-square&color=d97706&label=Open%20Science%20Issues" alt="Open Issues"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/droughtprj2026-sketch/Latur-Drought?style=flat-square&color=0b6e6e&label=Resolved%20Issues" alt="Closed Issues"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20Code%20%7C%20Team%20IP%20Methodology-6b3114?style=flat-square" alt="License"/></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant%202.1-6b3114?style=flat-square" alt="Code of Conduct"/></a>
 </p>
 
 <p align="center">
