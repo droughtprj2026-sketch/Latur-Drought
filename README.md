@@ -1,10 +1,10 @@
 # Near Real-Time Drought Monitoring System — Latur District, Marathwada
 
 <p align="center">
-  <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0f766e?style=for-the-badge" alt="Live Dashboard"/></a>
+  <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0b6e6e?style=for-the-badge" alt="Live Dashboard"/></a>
   <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/realtime_drought_sync.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/realtime_drought_sync.yml?branch=main&label=Realtime%20Pipeline&style=for-the-badge" alt="Realtime Pipeline"/></a>
   <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/ci.yml?branch=main&label=CI%20Tests&style=for-the-badge" alt="CI Tests"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Scientific%20Releases-v2026.12-1d4ed8?style=for-the-badge" alt="Releases"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Scientific%20Releases-v2026.12-b4532a?style=for-the-badge" alt="Releases"/></a>
 </p>
 
 <p align="center">
