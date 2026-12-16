@@ -100,13 +100,43 @@ def test_rain_table_refuses_a_gap():
 
 
 # ---- running forward from a chosen month (--since / PIPELINE_SINCE) ---------------------------
-def test_due_periods_respects_the_since_floor():
+def test_due_periods_respects_the_since_floor(tmp_path, monkeypatch):
     from datetime import date
+    from common import manifest
+    monkeypatch.setattr(ru, "PROC", tmp_path)
+    manifest.record(tmp_path, "sentinel", "2026-09", observation_date="2026-09-15", status="success", outputs=[])
+    manifest.record(tmp_path, "chirps", "2026-08", observation_date="2026-08-28", status="success", outputs=[])
     base = ru.due_periods(date(2026, 12, 5))
     floor = ru.due_periods(date(2026, 12, 5), since="2026-11")
     assert floor == ["2026-11", "2026-12"]
     assert len(base) > len(floor) and base[-2:] == floor
     assert ru.due_periods(date(2026, 12, 5), since="2020-01") == base      # a floor in the past changes nothing
+
+
+def test_provisional_s2_is_retried_until_month_ends(tmp_path, monkeypatch):
+    from datetime import date
+    from common import manifest
+    monkeypatch.setattr(ru, "PROC", tmp_path)
+    # 2026-11 processed mid-month (Nov 7) is provisional; 2026-10 without s2_scenes is historical/final
+    manifest.record(tmp_path, "sentinel", "2026-10", observation_date="2026-10-15", status="success",
+                    outputs=[], qc={"note": "village zonal NDVI/EVI/VCI/VHI"})
+    manifest.record(tmp_path, "sentinel", "2026-11", observation_date="2026-11-15", status="success",
+                    outputs=[], qc={"s2_scenes": 4, "provisional": True})
+    manifest.record(tmp_path, "chirps", "2026-11", observation_date="2026-11-28", status="success", outputs=[])
+
+    s_entries = {e["period_id"]: e for e in manifest.load(tmp_path, "sentinel")["entries"]}
+    assert not ru.is_s2_provisional(s_entries["2026-10"])
+    assert ru.is_s2_provisional(s_entries["2026-11"])
+    # Even though CHIRPS is already at 2026-11, 2026-11 must remain due until Sentinel-2 is finalized
+    assert "2026-11" in ru.due_periods(date(2026, 12, 5))
+
+    # Legacy manifest entry without explicit `provisional` key: infer from processed_at <= month_end
+    legacy_nov = {"period_id": "2026-11", "status": "success", "processed_at": "2026-11-07T02:57:23+00:00",
+                  "qc": {"s2_scenes": 4}}
+    final_nov = {"period_id": "2026-11", "status": "success", "processed_at": "2026-12-02T02:57:23+00:00",
+                 "qc": {"s2_scenes": 12}}
+    assert ru.is_s2_provisional(legacy_nov)
+    assert not ru.is_s2_provisional(final_nov)
 
 
 def test_gap_months_are_left_empty_not_filled():
@@ -160,3 +190,21 @@ def test_pci_is_not_part_of_the_composite():
     cfg = _load_cfg()
     assert "PCI" not in cfg["weights"] and "PCI" not in cfg["normalisation"]
     assert abs(sum(cfg["weights"].values()) - 1.0) < 1e-9
+
+
+def test_fetch_s2_skips_reduce_when_scenes_unchanged():
+    class _Col:
+        def filterBounds(self, *_): return self
+        def filterDate(self, *_): return self
+        def filter(self, *_): return self
+        def size(self): return type("N", (), {"getInfo": lambda _: 4})()
+        def map(self, *_): raise AssertionError("map/reduceRegions should not run when scenes == skip_if_scenes")
+
+    class _EE:
+        Date = staticmethod(lambda s: type("D", (), {"advance": lambda self, *_: s})())
+        FeatureCollection = staticmethod(lambda x: type("FC", (), {"geometry": lambda self: type("G", (), {"bounds": lambda self: None})()})())
+        ImageCollection = staticmethod(lambda *_: _Col())
+        Filter = type("F", (), {"lt": staticmethod(lambda *_: None)})
+
+    res = ru.fetch_s2(_EE(), [1], "2026-12", skip_if_scenes=4)
+    assert res == {"scenes": 4, "unchanged": True, "values": {}}

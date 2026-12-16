@@ -87,6 +87,9 @@ jobs:
           git add outputs/Dashboard/latest_status.json data/processed/manifests/ data/processed/csv/ \
                   output/spi/csv/ output/spi/extra/csv/ output/indices/zonal/village/ \
                   frontend/public/data/latest_status.json
+          for d in output/zonal output/thermal; do
+            [ -e "$d" ] && git add "$d"
+          done
           if [ -z "$SUPABASE_URL" ]; then
             git add outputs/Dashboard/ frontend/public/data/
           fi

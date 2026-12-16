@@ -165,7 +165,7 @@ def _periods_of(df: pd.DataFrame) -> list[str]:
 # ---------------------------------------------------------------------------
 # GEE fetchers (thin; everything after them is offline-testable)
 # ---------------------------------------------------------------------------
-def fetch_s2(ee, feats, period: str, cloud_pct: int = 40) -> dict:
+def fetch_s2(ee, feats, period: str, cloud_pct: int = 40, skip_if_scenes: int | None = None) -> dict:
     from common.gee import chunks, run_batches
     start = ee.Date(f"{period}-01")
     end = start.advance(1, "month")
@@ -176,6 +176,8 @@ def fetch_s2(ee, feats, period: str, cloud_pct: int = 40) -> dict:
     scenes = int(col.size().getInfo())
     if scenes == 0:
         return {"scenes": 0, "values": {}}
+    if skip_if_scenes is not None and scenes == skip_if_scenes:
+        return {"scenes": scenes, "unchanged": True, "values": {}}
 
     def prep(img):
         scl = img.select("SCL")
@@ -539,8 +541,33 @@ def lagging_periods(periods: list[str], scored: set[str], today: date,
     return out
 
 
+def _month_end(period: str) -> date:
+    y, m = map(int, period.split("-"))
+    return date(y, m, calendar.monthrange(y, m)[1])
+
+
+def is_s2_provisional(entry: dict | None) -> bool:
+    """True when a Sentinel-2 manifest entry was fetched before the month ended
+    and should be refreshed as more scenes arrive."""
+    if not entry or entry.get("status") != "success":
+        return False
+    qc = entry.get("qc") or {}
+    if "provisional" in qc:
+        return bool(qc["provisional"])
+    # Entries written before `provisional` existed: realtime GEE entries carry `s2_scenes`;
+    # historical batch entries do not.
+    if "s2_scenes" not in qc:
+        return False
+    pa = str(entry.get("processed_at") or "")[:10]
+    try:
+        return date.fromisoformat(pa) <= _month_end(entry["period_id"])
+    except ValueError:
+        return False
+
+
 def due_periods(today: date, since: str | None = None) -> list[str]:
-    """Months to try: everything after the last successful Sentinel/CHIRPS period up to this month.
+    """Months to try: everything after the last successful Sentinel/CHIRPS period up to this month,
+    plus any month whose Sentinel-2 composite is still provisional.
 
     `since` (YYYY-MM) is a floor: months before it are not ingested and are left empty ("no data"), so the
     pipeline can run forward from a chosen month instead of back-filling a gap."""
@@ -549,7 +576,12 @@ def due_periods(today: date, since: str | None = None) -> list[str]:
     start = next_period(min(x for x in (s2, ch) if x)) if (s2 or ch) else f"{today.year}-01"
     if since and since > start:
         start = since
-    return months_between(start, f"{today.year}-{today.month:02d}")
+    due = set(months_between(start, f"{today.year}-{today.month:02d}"))
+    for entry in manifest.load(PROC, "sentinel").get("entries", []):
+        p = entry.get("period_id")
+        if p and is_s2_provisional(entry) and (not since or p >= since):
+            due.add(p)
+    return sorted(due)
 
 
 def main() -> int:
@@ -614,7 +646,19 @@ def main() -> int:
                 return 2
             step("spi-self-check", "ok", ", ".join(f"SPI{k} mae={v['mae']:.4f}" for k, v in chk.items()))
 
-        periods = args.period or due_periods(date.today(), args.since)
+        today = date.today()
+        if args.period:
+            periods = args.period
+        else:
+            due = set(due_periods(today, args.since))
+            # Also catch months already in rain_wide whose panel rows never received Rain_mm (e.g. 2026-09).
+            for p in rain_months(rain_wide):
+                if args.since and p < args.since:
+                    continue
+                sub = panel.loc[panel["date"] == p, "Rain_mm"]
+                if not sub.empty and sub.isna().all():
+                    due.add(p)
+            periods = sorted(due)
         step("targets", "ok", f"{periods}" + (f" (running forward from {args.since}; earlier months stay empty)"
                                                if args.since else ""))
         fixture = json.loads(Path(args.fixture).read_text()) if args.fixture else None
@@ -627,11 +671,20 @@ def main() -> int:
 
         spi = None
         changed = False
+        s2_entries = {e["period_id"]: e for e in manifest.load(PROC, "sentinel").get("entries", [])}
+        force = bool(args.period)
         for period in periods:
             have_rain = period in rain_months(rain_wide)
             has_row = bool((panel["date"] == period).any())
             have_s2 = bool(panel.loc[panel["date"] == period, "NDVI"].notna().any())
-            if have_rain and have_s2 and not args.period:
+            panel_has_rain = bool(panel.loc[panel["date"] == period, "Rain_mm"].notna().any()) if has_row else False
+            s2_entry = s2_entries.get(period)
+            s2_prov = is_s2_provisional(s2_entry)
+            need_s2 = (not have_s2) or s2_prov or force
+            need_rain = not have_rain
+            need_rain_attach = have_rain and has_row and not panel_has_rain
+            need_thermal = (period not in set(thermal["date"])) or force
+            if not need_s2 and not need_rain and not need_rain_attach and not need_thermal:
                 continue
 
             s2 = rain = None
@@ -642,15 +695,30 @@ def main() -> int:
                 rain = fx.get("rain")
             else:
                 # Each source is independent: one failing must not stop the others, but it must fail the run.
-                if not have_s2:
-                    got = guard(f"sentinel2 {period}", lambda: fetch_s2(ee, feats, period))
+                if need_s2:
+                    prev_scenes = ((s2_entry or {}).get("qc") or {}).get("s2_scenes") if (s2_prov and not force) else None
+                    got = guard(f"sentinel2 {period}", lambda: fetch_s2(ee, feats, period, skip_if_scenes=prev_scenes))
                     if got is not None:
-                        cov = sum(1 for v in got["values"].values() if v.get("ndvi") is not None) / max(1, len(feats))
-                        if got["scenes"] and cov >= MIN_S2_COVERAGE:
-                            s2 = got
+                        if got.get("unchanged"):
+                            if today > _month_end(period) and s2_entry:
+                                qc_final = {**(s2_entry.get("qc") or {}), "provisional": False}
+                                manifest.record(PROC, "sentinel", period,
+                                                observation_date=s2_entry.get("observation_date", f"{period}-15"),
+                                                status="success",
+                                                outputs=s2_entry.get("outputs") or [str(active_panel(cfg).relative_to(ROOT))],
+                                                qc=qc_final, notes=s2_entry.get("notes", ""))
+                                step(f"sentinel2 {period}", "ok",
+                                     f"scenes={got['scenes']} finalized (unchanged since provisional)")
+                            else:
+                                step(f"sentinel2 {period}", "skipped",
+                                     f"scenes={got['scenes']} unchanged (provisional)")
                         else:
-                            step(f"sentinel2 {period}", "skipped", f"scenes={got['scenes']} coverage={cov:.0%}")
-                if not have_rain:
+                            cov = sum(1 for v in got["values"].values() if v.get("ndvi") is not None) / max(1, len(feats))
+                            if got["scenes"] and cov >= MIN_S2_COVERAGE:
+                                s2 = got
+                            else:
+                                step(f"sentinel2 {period}", "skipped", f"scenes={got['scenes']} coverage={cov:.0%}")
+                if need_rain:
                     rain = guard(f"chirps {period}", lambda: fetch_chirps(ee, feats, period))
                     if rain is None and not any(s["name"] == f"chirps {period}" and s["status"] == "failed"
                                                 for s in run["steps"]):
@@ -661,7 +729,7 @@ def main() -> int:
                 save_zonal(zonal)
 
             th_new = False
-            if period not in set(thermal["date"]):
+            if need_thermal:
                 got_t = None
                 if fixture:
                     ft = fixture.get(period, {}).get("thermal")
@@ -693,34 +761,43 @@ def main() -> int:
                     changed = True
                     rain_new = True
                     step(f"chirps {period}", "ok", "rain appended")
-            if rain is not None or have_rain:
+            if rain_new:
                 spi = write_spi_tables(rain_wide)
-            if (rain_new or (th_new and thermal_mode)) and have_s2 and spi is not None:
-                panel = rescore_period(panel, period, rain_wide, spi, cfg, thermal if thermal_mode else None)
-                run["ingested"].append(period)
-                step(f"rescore {period}", "ok", "existing month re-scored with newly arrived inputs")
 
             spi_for_rows = spi or {k: pd.read_csv(SPI_DIR / f"SPI{k}_village_monthly.csv") for k in SCALES}
             rain_for_row = rain
             if rain_for_row is None and period in rain_months(rain_wide):
                 col = rain_wide[period]
                 rain_for_row = {str(int(v) + 1): float(x) for v, x in zip(rain_wide["vid"], col) if pd.notna(x)}
-            # No usable Sentinel-2 (monsoon cloud, or not published yet): a month with CHIRPS rain is still
-            # scored from SPI and any other input present. When Sentinel-2 arrives later it replaces those rows.
-            if not have_s2 and (s2 is not None or (rain_for_row is not None and not has_row)):
+
+            # Rebuild panel rows whenever fresh Sentinel-2 arrived (new or refreshed provisional),
+            # or when a rain-only month arrives with no Sentinel-2 yet.
+            if s2 is not None or (not have_s2 and rain_for_row is not None and not has_row):
                 panel = panel[panel["date"] != period]
                 rows, qc = build_panel_rows(panel, period, s2, rain_for_row, spi_for_rows, cfg,
                                             thermal if thermal_mode else None)
-                panel = pd.concat([panel, rows], ignore_index=True)
+                panel = (pd.concat([panel, rows], ignore_index=True)
+                         .sort_values(["village_idx", "date"], kind="stable"))
                 if s2 is not None:
+                    is_prov = today <= _month_end(period)
+                    qc["provisional"] = is_prov
                     manifest.record(PROC, "sentinel", period, observation_date=f"{period}-15", status="success",
                                     outputs=[str(active_panel(cfg).relative_to(ROOT))],
                                     qc=qc, notes=f"scenes={s2.get('scenes')}")
-                run["ingested"].append(period)
+                if period not in run["ingested"]:
+                    run["ingested"].append(period)
                 changed = True
-                step(f"{'sentinel2' if s2 is not None else 'rain-only'} {period}", "ok",
+                tag = ("sentinel2-refresh" if (s2 is not None and have_s2)
+                       else "sentinel2" if s2 is not None else "rain-only")
+                step(f"{tag} {period}", "ok",
                      f"scenes={(s2 or {}).get('scenes')}, "
                      f"scored={int(rows['composite_drought_score'].notna().sum())}/{len(rows)}")
+            elif (rain_new or need_rain_attach or (th_new and thermal_mode)) and have_s2:
+                panel = rescore_period(panel, period, rain_wide, spi_for_rows, cfg, thermal if thermal_mode else None)
+                if period not in run["ingested"]:
+                    run["ingested"].append(period)
+                changed = True
+                step(f"rescore {period}", "ok", "existing month re-scored with newly arrived inputs")
 
         if changed:
             for p in ([PANEL_THERMAL] if thermal_mode else PANEL_PATHS):
