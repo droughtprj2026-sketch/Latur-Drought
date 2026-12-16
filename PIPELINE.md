@@ -46,9 +46,11 @@ publish                      Supabase Storage + Postgres, run row in pipeline_ru
 * **Failure is loud.** A failed step, a due month with no data, or a failed publish makes the run exit non-zero and
   the status "degraded". The workflow commits the status anyway, then fails.
 * **Two formulas.** Default `cdi-v2026.12` (SPI, VCI, NDVI, NSMI) and opt-in `cdi-v2026.11-thermal`.
-* **Monsoon cloud.** A month with CHIRPS rain but no usable Sentinel-2 is still scored (SPI plus any other input
-  present; `min_inputs: 1`) and re-scored when Sentinel-2 arrives. A month that ended less than
+* **Monsoon cloud & mid-month Sentinel-2.** A month with CHIRPS rain but no usable Sentinel-2 is still scored (SPI plus any other input
+  present; `min_inputs: 1`) and re-scored when Sentinel-2 arrives. Active ongoing months mark `is_s2_provisional` in the manifest (`qc["provisional"]`) and refresh on subsequent runs until month-end. A month that ended less than
   `FRESHNESS_GRACE_DAYS` (default 10) ago is not a freshness failure: its sources are not published yet.
+* **Earth Engine transport resilience.** `scripts/common/gee.py` pre-computes polygon `features_bounds` locally and falls back from HTTP/2 (`urllib3-future`) to a thread-safe `httplib2` transport when Earth Engine stalls; use `scripts/realtime/diagnose_gee.py` to test connectivity stage-by-stage.
+* **Supabase Free Tier keepalive.** `.github/workflows/supabase_keepalive.yml` pings Postgres REST every 4 days (plus an `if: always()` ping in `realtime_drought_sync.yml`) to prevent 7-day inactivity pausing.
 
 ## History (how the record was produced)
 

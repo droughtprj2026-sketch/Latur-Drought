@@ -133,11 +133,9 @@ What replaced it: `scripts/realtime/realtime_update.py` (details in its docstrin
 * The status chip, `/api/v1/realtime` and `/api/v1/realtime/validate` now read the real files; the
   validator computes its checks from the served data.
 
-**Not verified here:** no Earth Engine credentials were available in this environment, so the two
-fetch functions (`fetch_s2`, `fetch_chirps`) have not been run against the live service. Everything
-after them was exercised end to end with `--fixture` (rain for 2026-09 and 2026-10 plus a synthetic
-2026-11): 954 villages scored, SPI tables extended, history left identical, status written. Run
-`python scripts/realtime/realtime_update.py --period 2026-09` once with the service account to confirm.
+**December 2026 Operational Verification:** Live Google Earth Engine ingestion (`fetch_s2`, `fetch_chirps`) has since been exercised and verified across `2026-09` through `2026-12` (`954` villages, `125,928` rows in Supabase Storage/Postgres), incorporating provisional Sentinel-2 refresh (`is_s2_provisional`), `features_bounds` + thread-local `httplib2` transport fallback (`scripts/common/gee.py`), 4-day Supabase Postgres keepalive (`supabase_keepalive.yml`), and Vercel production deployment (`https://latur-drought.vercel.app/`). Resolved fixes are tracked in Issues `#4`–`#14`, while open scientific calibration items remain tracked in Issues `#15`–`#20`.
+
+**Original October 2026 note (pre-live GEE verification):** no Earth Engine credentials were available in that audit environment, so the two fetch functions (`fetch_s2`, `fetch_chirps`) had not yet been run against the live service. Everything after them was exercised end to end with `--fixture`.
 
 ## 6. Other fixes
 

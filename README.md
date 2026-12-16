@@ -1,10 +1,38 @@
 # Near Real-Time Drought Monitoring System — Latur District, Marathwada
 
 <p align="center">
-  <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0b6e6e?style=for-the-badge" alt="Live Dashboard"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/realtime_drought_sync.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/realtime_drought_sync.yml?branch=main&label=Realtime%20Pipeline&style=for-the-badge" alt="Realtime Pipeline"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/ci.yml?branch=main&label=CI%20Tests&style=for-the-badge" alt="CI Tests"/></a>
-  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Scientific%20Releases-v2026.12-b4532a?style=for-the-badge" alt="Releases"/></a>
+  <a href="https://latur-drought.vercel.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-latur--drought.vercel.app-0b6e6e?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Dashboard"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/ci.yml?branch=main&label=CI%20Build%20%26%20Tests&style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Build & Tests"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/realtime_drought_sync.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/realtime_drought_sync.yml?branch=main&label=Realtime%20Pipeline&style=for-the-badge&logo=googleearthengine&logoColor=white" alt="Realtime Pipeline"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/docs.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/docs.yml?branch=main&label=MkDocs%20Build&style=for-the-badge&logo=materialformkdocs&logoColor=white" alt="MkDocs Build"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/deploy.yml?branch=main&label=Vercel%20Deploy&style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel Deploy"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/actions/workflows/supabase_keepalive.yml"><img src="https://img.shields.io/github/actions/workflow/status/droughtprj2026-sketch/Latur-Drought/supabase_keepalive.yml?branch=main&label=Supabase%20Keepalive&style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase Keepalive"/></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+"/>
+  <img src="https://img.shields.io/badge/Google%20Earth%20Engine-Active-4285F4?style=flat-square&logo=googleearthengine&logoColor=white" alt="Google Earth Engine"/>
+  <img src="https://img.shields.io/badge/SciPy%20%7C%20NumPy%20%7C%20Pandas-Science-013243?style=flat-square&logo=scipy&logoColor=white" alt="SciPy Stack"/>
+  <img src="https://img.shields.io/badge/GeoPandas%20%7C%20Rasterio-Spatial-139C5A?style=flat-square" alt="Geospatial Python"/>
+  <img src="https://img.shields.io/badge/Next.js-14.2-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 14.2"/>
+  <img src="https://img.shields.io/badge/React-18.3-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 18.3"/>
+  <img src="https://img.shields.io/badge/TypeScript-5.4-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.4"/>
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
+  <img src="https://img.shields.io/badge/Leaflet-1.9-199900?style=flat-square&logo=leaflet&logoColor=white" alt="Leaflet"/>
+  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"/>
+</p>
+
+<p align="center">
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Pytest-45%20passed-2ea44f?style=flat-square&logo=pytest&logoColor=white" alt="Pytest 45 passed"/></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Next.js%20Build-Passing-2ea44f?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js Build Passing"/></a>
+  <a href="config/composite.yaml"><img src="https://img.shields.io/badge/Formula-cdi--v2026.12-d97706?style=flat-square" alt="Formula cdi-v2026.12"/></a>
+  <a href="data/vector/latur_villages.geojson"><img src="https://img.shields.io/badge/Coverage-954%20Villages%20%C2%B7%202016--2026-8b5e34?style=flat-square" alt="Coverage"/></a>
+  <a href="mkdocs.yml"><img src="https://img.shields.io/badge/Docs-MkDocs%20Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white" alt="MkDocs Material"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/releases"><img src="https://img.shields.io/badge/Releases-v2026.12%20(5%20Bundles)-b4532a?style=flat-square" alt="Releases"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/droughtprj2026-sketch/Latur-Drought?style=flat-square&color=d97706&label=Open%20Science%20Issues" alt="Open Issues"/></a>
+  <a href="https://github.com/droughtprj2026-sketch/Latur-Drought/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/droughtprj2026-sketch/Latur-Drought?style=flat-square&color=0b6e6e&label=Resolved%20Issues" alt="Closed Issues"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20Code%20%7C%20Team%20IP%20Methodology-6b3114?style=flat-square" alt="License"/></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant%202.1-6b3114?style=flat-square" alt="Code of Conduct"/></a>
 </p>
 
 <p align="center">
@@ -138,10 +166,29 @@ Curated PG deliverables are published as separate GitHub Releases (excluding tem
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards and maintainer contacts |
 | [SECURITY.md](SECURITY.md) | Credential handling rules and vulnerability reporting |
 | [CHANGELOG.md](CHANGELOG.md) | Release history and resolved issues |
+| [LICENSE](LICENSE) | Dual license (MIT code; All Rights Reserved methodology, data & visuals) |
+| [NOTICE](NOTICE) | Third-party satellite, basemap, literature & technology attributions |
 | [CITATION.cff](CITATION.cff) | Academic citation metadata |
+
+---
+
+## License, Data Citations & Attributions
+
+This project follows a **dual intellectual property and clear third-party attribution model** detailed in [LICENSE](LICENSE) and [NOTICE](NOTICE):
+
+1. **Scientific Methodology, Composite Configs, Derived Outputs, Visuals & Docs — Strictly All Rights Reserved (Project Team)**:
+   The Composite Drought Index architecture (`config/composite.yaml`, `config/composite_thermal.yaml`), multi-sensor fusion rules, derived village-level analytical tables/plots/animations (`outputs/`, releases `v2026.12-*`), SVG diagrams (`docs/assets/*.svg`), and scientific documentation (`docs/`) strictly belong to the **Latur Drought Monitoring Project Team** (Department of Geoinformatics, Shivaji University). Academic viewing and scholarly citation via [CITATION.cff](CITATION.cff) are welcomed; reuse, modification, redistribution, or commercial exploitation of the methodology or derived scientific outputs requires written permission from `rajnandinikadam221@gmail.com`.
+2. **Original Software Implementation — MIT License**:
+   The original pipeline and web application code authored by the team in `scripts/`, `frontend/`, `supabase/`, and `.github/` is licensed under the MIT License ([LICENSE](LICENSE), Part B).
+3. **Satellite Products, Basemaps, Frameworks & Technologies — Belong to Original Owners**:
+   All external inputs remain the sole property and under the respective licenses and terms of their original providers (see [NOTICE](NOTICE)):
+   * **Satellite & Rainfall Products:** Copernicus Sentinel-2 L2A & Sentinel-1 GRD (ESA / EU Copernicus), Landsat 8/9 Collection 2 L2 (USGS / NASA), CHIRPS Daily v2.0 (UCSB Climate Hazards Center — Funk et al., 2015), SRTM (NASA / USGS).
+   * **Web Map Basemaps:** OpenStreetMap (`ODbL`), OpenTopoMap (`CC BY-SA 3.0`), Esri World Imagery & World Topographic (`Tiles © Esri — Maxar, Earthstar Geographics`), and Google Terrain / Roadmap / Satellite Hybrid (`© Google Maps`).
+   * **Frameworks & Platforms:** McKee et al. (1993), WMO-No. 1090, Kogan (1995), Government of India *Manual for Drought Management* (2016), IMD / USDM thresholds, Google Earth Engine, Supabase, Vercel, Next.js, Leaflet, Recharts, Turf.js, Python/SciPy/GeoPandas/Rasterio.
 
 ---
 
 ## Status, Limits & Open Research
 
-Read [docs/DATA_ACCURACY_AUDIT.md](docs/DATA_ACCURACY_AUDIT.md) before citing or interpreting outputs. The SPI/CDI arithmetic and live Earth Engine + Supabase ingestion are verified in CI (`cdi-v2026.12`), while open scientific improvements are tracked in GitHub Issues `#15`–`#20` (rebuilding unscaled historical EVI, harmonizing CHIRPS polygon zonal sampling, extending SPI calibration to 1991–2020, completing the 2016–2026 thermal/VV backfill, cross-sensor Sentinel-2 bias verification, and adding ground-truth declaration validation).
+* **Current Operational Status (December 2026):** Live Google Earth Engine ingestion (`S2_SR_HARMONIZED` + `CHIRPS/DAILY`), provisional mid-month Sentinel-2 tracking (`is_s2_provisional`), `features_bounds` + `httplib2` Windows transport resilience, Supabase Postgres + `drought-data` Storage publishing (`954` villages, active through `2026-12`), 4-day Postgres keepalive (`supabase_keepalive.yml`), and Vercel production hosting (`https://latur-drought.vercel.app/`) are active and verified (`#4`–`#14` closed). Local verification passes `45` pytest checks (`scripts/tests`) and clean `Next.js 14.2.5` TypeScript + production builds.
+* **Scientific Caveats & Open Research:** Read [docs/DATA_ACCURACY_AUDIT.md](docs/DATA_ACCURACY_AUDIT.md) before citing or interpreting outputs. Open scientific improvements are tracked in GitHub Issues `#15`–`#20` (rebuilding unscaled historical EVI, harmonizing CHIRPS polygon zonal sampling, extending SPI calibration to 1991–2020, completing the 2016–2026 thermal/VV backfill, cross-sensor Sentinel-2 bias verification, and adding ground-truth declaration validation).

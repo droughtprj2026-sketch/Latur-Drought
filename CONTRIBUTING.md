@@ -91,3 +91,11 @@ Keep diffs focused (ideally under ~400 lines per PR), reference the related GitH
 ## 5. Citing This Project
 
 If you build upon the datasets, methodology, or codebase for academic work, please cite using [CITATION.cff](CITATION.cff).
+
+---
+
+## 6. Licensing & Third-Party Attributions
+
+* **Code (`scripts/`, `frontend/`, `supabase/`, `.github/`):** Contributed under the MIT License ([LICENSE](LICENSE), Part B).
+* **Methodology, Composite Weights, Derived Deliverables, Visuals & Docs:** Strictly **All Rights Reserved** to the Latur Drought Monitoring Project Team, Department of Geoinformatics, Shivaji University ([LICENSE](LICENSE), Part A).
+* **Third-Party Data, Basemaps & Software:** All Copernicus Sentinel, USGS/NASA Landsat, UCSB CHIRPS, Google Earth Engine, OpenStreetMap, OpenTopoMap, Esri, Google Maps, and third-party software dependencies belong strictly to their respective original owners as documented in [NOTICE](NOTICE). Do not strip upstream attribution headers or tile credits.

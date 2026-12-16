@@ -39,7 +39,7 @@ graph TD
 
 ## 2. Decadal Drought Dynamics (2016–2026)
 
-Over the 11-year empirical record (124,020 observed village-months), Latur has undergone severe hydrometeorological oscillations:
+Over the 11-year empirical record (`2016-01` through `2026-12`, spanning 132 months / **125,928 village-month rows** in live Supabase Storage & Postgres), Latur has undergone severe hydrometeorological oscillations:
 
 ![11-Year Monthly Drought Affected Percentage (DAP) Stacked Area](figures/06_temporal_analysis/t7_drought_area_percentage_stacked.png)
 <div class="figure-caption">Figure 1.1: Monthly Drought Affected Percentage (DAP) stacked distribution from 2016 to 2026 across 954 villages. Shows the devastating 2018–2019 crisis (>80% D2–D4), the 2020–2022 wet recovery, and emerging 2026 localized stress.</div>
@@ -52,8 +52,9 @@ This research and operational monitoring suite was conceptualized, developed, an
 
 - **Institution:** Department of Geoinformatics / Department of Geography, Shivaji University, Kolhapur, Maharashtra, India.
 - **Academic Research Guide:** **Dr. Sachin S. Panhalkar**, Professor and Head of Department.
-- **Lead Research Team:**
-    - **Rajnandini U. Kadam** (Project Lead, `rajnandinikadam221@gmail.com`)
+- **Main Developer & Debugger:** **Satwik K. Udupi** ([`@Satwik-1234`](https://github.com/Satwik-1234))
+- **Project Owner & Team:**
+    - **Rajnandini U. Kadam** (Project Owner, `rajnandinikadam221@gmail.com`)
     - **Aishwarya B. Jagtap**
     - **Pavan S. Devkar**
     - **Shital B. Gurav**
@@ -90,8 +91,8 @@ Latur district spans an area of approximately **7,157 km²** in the south-easter
 | Empirical Dimension | Project Specification | Scientific Significance |
 | :--- | :--- | :--- |
 | **Spatial Scale** | **954 Villages**, 10 Tehsils | Sub-watershed micro-regional granularity |
-| **Temporal Record** | **2016–2026** (130 Continuous Months) | Decadal baseline spanning extreme droughts and wet La Niña cycles |
-| **Observation Volume** | **124,020 Village-Months** | $99.2\%$ empirical completeness across the full record |
+| **Temporal Record** | **2016–2026** (132 Continuous Months) | Decadal baseline spanning extreme droughts and wet La Niña cycles |
+| **Observation Volume** | **125,928 Village-Months** (`954 × 132`) | Continuous monthly surveillance with honest missing-input dropping |
 | **Composite Architecture** | Multi-Component Weighted Composite | Fully transparent; zero black-box / uninterpretable ML models |
 | **Sensor Harmonization** | S2 MSI + S1 SAR + Landsat TIRS + CHIRPS | Cross-calibrated multi-sensor coverage |
 | **Cartographic Standard** | Times New Roman, Georeferenced Scale, Single North Arrow | Conforms strictly to peer-reviewed remote sensing journal standards |

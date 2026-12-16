@@ -28,8 +28,8 @@ python scripts/realtime/realtime_update.py --period 2026-09   # force one month
 Per month it fetches Sentinel-2 and CHIRPS (and Landsat + Sentinel-1 when the thermal formula is active),
 recomputes SPI, scores the month, rebuilds the history files, writes `latest_status.json` and publishes to
 Supabase when the Supabase variables are set. It exits non-zero if a due month produced nothing.
-**Run forward only.** By default the job back-fills every month after the last stored one (today: 2026-09
-onward). To start from a chosen month instead, set `PIPELINE_SINCE=YYYY-MM` (or `--since YYYY-MM`). Months before
+**Run forward only.** By default the job back-fills every month after the last stored one (active through `2026-12`
+in Supabase; re-run `--period YYYY-MM` to refresh provisional Sentinel-2 composites). To start from a chosen month instead, set `PIPELINE_SINCE=YYYY-MM` (or `--since YYYY-MM`). Months before
 it are not ingested; they stay "no data", and SPI-3/6/12 windows that include them are empty until enough later
 months exist. SPI-1 and everything else for later months are unaffected.
 
@@ -47,9 +47,18 @@ then set `COMPOSITE_CONFIG` for the scheduled job. Details: `docs/THERMAL_AND_SO
 ## Publishing to Supabase
 
 ```bash
+python scripts/realtime/diagnose_gee.py                 # verify Earth Engine auth, AOI, and RPC queries
 python scripts/realtime/publish_supabase.py --full      # first load / repair: all files + all rows
 python scripts/realtime/publish_supabase.py             # files only
-python scripts/realtime/publish_supabase.py --period 2026-09 --period 2026-10
+python scripts/realtime/publish_supabase.py --period 2026-11 --period 2026-12
+```
+
+## Documentation Portal (MkDocs)
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve                                            # preview docs site locally on http://127.0.0.1:8000
+mkdocs build --strict                                   # verify strict links and math rendering
 ```
 
 ## Rebuilding derived files offline

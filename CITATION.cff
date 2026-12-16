@@ -21,4 +21,7 @@ contributors:
     name-particle: Dr.
     alias: "Project guide; Head of Department, Department of Geography"
 repository-code: "https://github.com/droughtprj2026-sketch/Latur-Drought"
-abstract: "Village-level near real-time drought monitoring for Latur district from Sentinel-1, Sentinel-2, Landsat 8/9 and CHIRPS, with a transparent composite index. Department of Geoinformatics, Shivaji University."
+url: "https://latur-drought.vercel.app/"
+license: "MIT"
+license-url: "https://github.com/droughtprj2026-sketch/Latur-Drought/blob/main/LICENSE"
+abstract: "Village-level near real-time drought monitoring for Latur district from Sentinel-1, Sentinel-2, Landsat 8/9 and CHIRPS, with a transparent composite index. Software code in scripts/, frontend/, and supabase/ is MIT-licensed; scientific methodology, composite configurations, derived deliverables, visuals, and documentation remain strictly All Rights Reserved to the Project Team (Department of Geoinformatics, Shivaji University), with all third-party satellite datasets, basemaps, and technologies credited to their original owners in NOTICE."

@@ -2,6 +2,7 @@
   "name": "latur-drought-platform",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "cd frontend && npm run dev",
     "build": "cd frontend && npm install --include=dev && npm run build",

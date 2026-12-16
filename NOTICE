@@ -1,0 +1,63 @@
+# Third-Party Data Citations, Basemaps & Technology Attributions (`NOTICE`)
+
+This file forms part of the licensing terms for the **Near Real-Time Drought Monitoring System — Latur District, Marathwada** (Department of Geoinformatics, Shivaji University).
+
+All satellite Earth observation products, gridded climate records, web basemap tile layers, statutory drought frameworks, and underlying software or cloud platforms remain the sole intellectual property and trademark of their respective original owners, data agencies, authors, and maintainers. While the project team strictly retains ownership of its composite drought methodology, derived deliverables, documentation, and visuals under `LICENSE` (Part A), no ownership claim is made over any third-party resource listed below.
+
+---
+
+## 1. Satellite & Gridded Precipitation Products
+
+| Product / Collection | Original Owner / Provider | Access / Asset ID | Required Citation & Governing Terms |
+|---|---|---|---|
+| **Copernicus Sentinel-2 MSI Level-2A** (`S2_SR_HARMONIZED`) | European Union Copernicus Programme / European Space Agency (ESA) | Google Earth Engine (`COPERNICUS/S2_SR_HARMONIZED`) | Contains modified Copernicus Sentinel data [2016–2026]. Governed by the [Copernicus Sentinel Data Legal Notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). |
+| **Copernicus Sentinel-1 SAR IW GRD** (`VV` Polarisation) | European Union Copernicus Programme / European Space Agency (ESA) | Google Earth Engine (`COPERNICUS/S1_GRD`) | Contains modified Copernicus Sentinel data [2016–2026]. Governed by the [Copernicus Sentinel Data Legal Notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). |
+| **Landsat 8 OLI/TIRS & Landsat 9 OLI-2/TIRS-2 Collection 2 Level-2** (`ST_B10`) | U.S. Geological Survey (USGS) & NASA | Google Earth Engine (`LANDSAT/LC08/C02/T1_L2`, `LANDSAT/LC09/C02/T1_L2`) | Landsat data courtesy of the U.S. Geological Survey. Public domain under the [USGS Landsat Data Distribution Policy](https://www.usgs.gov/centers/eros/data-citation). |
+| **CHIRPS Daily Precipitation v2.0** | Climate Hazards Center, University of California, Santa Barbara (UCSB) | Google Earth Engine (`UCSB-CHG/CHIRPS/DAILY`) | Funk, C., Peterson, P., Landsfeld, M., et al. (2015). *The climate hazards group infrared precipitation with stations—a new environmental record for monitoring extremes.* **Scientific Data**, 2, 150066. DOI: [`10.1038/sdata.2015.66`](https://doi.org/10.1038/sdata.2015.66). |
+| **SRTM Elevation Data** (via OpenTopoMap) | NASA / USGS / NGA | Upstream via OpenTopoMap tiles | Shuttle Radar Topography Mission dataset courtesy of NASA/USGS. |
+
+---
+
+## 2. Web Map Basemaps & Cartographic Tile Services
+
+The interactive dashboard map (`frontend/components/map/basemaps.ts`) displays external raster tile basemaps directly from their respective providers. All map imagery, road networks, terrain shading, and trademarks belong strictly to their original owners:
+
+| Basemap Layer | Owner / Provider | Upstream Attribution | Governing Terms |
+|---|---|---|---|
+| **OpenStreetMap** | OpenStreetMap Contributors | `(c) OpenStreetMap contributors` | Map data licensed under the [Open Database License (ODbL)](https://www.openstreetmap.org/copyright). |
+| **OpenTopoMap** | OpenTopoMap / OSM Contributors / SRTM | `Map data: (c) OpenStreetMap contributors, SRTM | Map style: (c) OpenTopoMap (CC-BY-SA)` | Map style licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); underlying data under ODbL. |
+| **Esri World Imagery** | Esri, Maxar, Earthstar Geographics, and the GIS User Community | `Tiles (c) Esri — Source: Esri, Maxar, Earthstar Geographics` | Subject to [Esri Master License Agreement / ArcGIS Online Terms of Use](https://www.esri.com/en-us/legal/terms/full-master-agreement). |
+| **Esri World Topographic** | Esri and Contributors | `Tiles (c) Esri` | Subject to [Esri ArcGIS Online Terms of Use](https://www.esri.com/en-us/legal/terms/full-master-agreement). |
+| **Google Terrain / Roadmap / Satellite Hybrid** | Google LLC | `(c) Google Maps` | Subject to the [Google Maps / Google Earth Additional Terms of Service](https://www.google.com/help/terms_maps/). |
+
+---
+
+## 3. Foundational Scientific Literature & Statutory Frameworks
+
+Original drought indices and statutory reference classes cited and referenced by the system remain the intellectual contributions of their original authors and public agencies:
+
+1. **McKee, T. B., Doesken, N. J., & Kleist, J. (1993).** *The relationship of drought frequency and duration to time scales.* Proceedings of the 8th Conference on Applied Climatology, American Meteorological Society, pp. 179–184. (Standardized Precipitation Index formulation.)
+2. **World Meteorological Organization (2012).** Svoboda, M., Hayes, M., & Wood, D. *Standardized Precipitation Index User Guide* (WMO-No. 1090). ISBN 978-92-63-11090-9.
+3. **Kogan, F. N. (1995).** *Droughts of the late 1980s in the United States as derived from NOAA polar-orbiting satellite data.* Bulletin of the American Meteorological Society, 76(5), 655–668. DOI: `10.1175/1520-0477(1995)076<0655:DOTLIT>2.0.CO;2`. (VCI, TCI, VHI methodology.)
+4. **Government of India (2016).** *Manual for Drought Management.* Department of Agriculture, Cooperation & Farmers Welfare, Ministry of Agriculture & Farmers Welfare, New Delhi.
+5. **India Meteorological Department (IMD) & U.S. Drought Monitor (USDM).** Categorical drought severity nomenclature (`None`, `D0`–`D4`) and cartographic palette conventions.
+
+---
+
+## 4. Open-Source Libraries, Platforms & Infrastructure Technologies
+
+All third-party libraries, tools, and hosted platforms remain the property and under the open-source or commercial licenses of their respective copyright holders:
+
+* **Geospatial & Cloud Earth Observation Platform:** Google Earth Engine (`earthengine-api`, Google LLC), `geemap`.
+* **Python Scientific & Geospatial Stack (`scripts/requirements.txt`, `scripts/requirements-realtime.txt`):** Python (Python Software Foundation), NumPy, Pandas, SciPy, Rasterio, GeoPandas, Shapely, PyYAML, Matplotlib, PyProj, OpenPyXL, httpx, pytest, ruff.
+* **Web Frontend & Visualization Stack (`frontend/package.json`):** Next.js, React, TypeScript, Tailwind CSS, Leaflet, React-Leaflet, Recharts, Turf.js (`@turf/area`, `@turf/helpers`, `@turf/intersect`), html-to-image, `@supabase/supabase-js`, clsx, PostCSS, Autoprefixer, ESLint, Vitest.
+* **Database, Storage, Hosting & CI/CD Services:** Supabase (PostgreSQL & Object Storage, Supabase Inc.), Vercel (Vercel Inc.), GitHub Actions (GitHub Inc.).
+* **Academic Institution & Domain Context:** Department of Geoinformatics / Department of Geography, Shivaji University, Kolhapur (Cadastral boundaries of Latur District, 10 Tehsils, 954 Revenue Villages).
+
+---
+
+## 5. Summary of Ownership Boundary
+
+* **Belongs to Original Owners (Section 1–4 above):** All satellite pixels and source collections, basemap raster tiles, statutory drought definitions, external software libraries, and cloud platforms.
+* **Belongs Strictly to the Latur Drought Monitoring Project Team (`LICENSE`, Part A):** The composite CDI architecture, multi-sensor fusion configuration (`config/composite.yaml`, `config/composite_thermal.yaml`), 2016–2026 derived village panel datasets, accuracy audits, analytical plots/animations, vector map illustrations (`docs/assets/*.svg`), and written scientific methodology.
+* **MIT-Licensed Software (`LICENSE`, Part B):** Original Python pipeline scripts (`scripts/`), TypeScript/Next.js application code (`frontend/`), SQL migrations (`supabase/`), and workflow definitions (`.github/`).

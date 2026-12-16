@@ -1,0 +1,113 @@
+# Near Real-Time Drought Monitoring System — Latur District, Marathwada
+# Dual Intellectual Property, Methodology Ownership, and Licensing Terms
+
+Copyright (c) 2026 The Latur Drought Monitoring Project Team
+Department of Geoinformatics / Department of Geography, Shivaji University, Kolhapur
+
+Project Team (Rights Holders):
+  - Satwik K. Udupi (@Satwik-1234)
+  - Rajnandini U. Kadam (rajnandinikadam221@gmail.com)
+  - Aishwarya B. Jagtap
+  - Pavan S. Devkar
+  - Shital B. Gurav
+  - Trupti U. Jadhav
+
+Academic Guide:
+  - Dr. Sachin S. Panhalkar (Head of Department, Department of Geography, Shivaji University)
+
+================================================================================
+OVERVIEW OF DUAL LICENSING & THIRD-PARTY RIGHTS
+================================================================================
+
+This repository is governed by a three-part intellectual property separation:
+
+  1. PART A — SCIENTIFIC METHODOLOGY, DERIVED DATASETS, VISUALS & DOCUMENTATION
+     Strictly ALL RIGHTS RESERVED to the Project Team listed above.
+
+  2. PART B — ORIGINAL SOFTWARE SOURCE CODE
+     Licensed under the MIT License (software implementation in `scripts/`,
+     `frontend/`, `supabase/`, and `.github/`, excluding methodology weights
+     and parameters in `config/`, third-party works, and Part A assets).
+
+  3. PART C — THIRD-PARTY SATELLITE PRODUCTS, BASEMAPS, BOUNDARIES & TECHNOLOGIES
+     Remain the sole property of, and subject to the respective licenses,
+     citations, and terms of service of, their original owners as detailed in
+     the accompanying `NOTICE` file.
+
+================================================================================
+PART A: ALL RIGHTS RESERVED — METHODOLOGY, DERIVED OUTPUTS, VISUALS & DOCS
+================================================================================
+
+All original scientific, methodological, analytical, cartographic, and
+documentary intellectual property in this repository strictly belongs to the
+Latur Drought Monitoring Project Team, Shivaji University. This includes,
+without limitation:
+
+  * Composite Drought Index (CDI) formulations, weighting schemes, component
+    drop/re-weighting logic, normalisation rules, and threshold calibration
+    parameters (including `config/composite.yaml`,
+    `config/composite_thermal.yaml`, and formula versions `cdi-v2026.12` and
+    `cdi-v2026.11-thermal`).
+  * Derived multi-sensor village-level panels, SPI/VCI/TCI/SMI/VHI/CDI tables,
+    statistical baselines, validation audits, analytical plots, animations, and
+    cartographic outputs (`output/`, `outputs/`, `data/processed/`, and GitHub
+    Releases `v2026.12-*`).
+  * Architecture diagrams, methodology schematics, animated atlas visuals, and
+    project documentation (`docs/`, `docs/assets/*.svg`, `README.md`,
+    `PIPELINE.md`, `DEVELOPER.md`, `RUN.md`, `DEPLOYMENT.md`).
+
+Permitted Academic & Non-Commercial Reference:
+  * You may view, inspect, and cite the methodology and documented results for
+    non-commercial academic review, peer evaluation, or scholarly citation
+    using the bibliographic metadata in `CITATION.cff`, provided full credit is
+    given to the Project Team and Shivaji University.
+
+Reserved Rights:
+  * No permission is granted to copy, republish, redistribute, modify, create
+    derivative methodologies or datasets from, train commercial models on, or
+    commercially exploit any Part A asset, formula, figure, or derived dataset
+    without prior express written permission from the Project Team
+    (`rajnandinikadam221@gmail.com`).
+
+================================================================================
+PART B: MIT LICENSE — ORIGINAL SOFTWARE SOURCE CODE
+================================================================================
+
+Subject to Part A (above) and Part C (below), the original software source code
+authored by the Project Team in `scripts/`, `frontend/`, `supabase/`, and
+`.github/` (excluding methodology definition files in `config/`, data outputs,
+documentation, and SVG artwork covered by Part A, and excluding third-party
+dependencies or assets) is licensed under the MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+PART C: THIRD-PARTY DATA, BASEMAPS & TECHNOLOGIES
+================================================================================
+
+Nothing in Part A or Part B claims ownership over, or grants rights under a
+license incompatible with, any third-party dataset, satellite mission product,
+map basemap tile service, statutory drought framework, administrative data,
+open-source software dependency, or cloud infrastructure provider used by this
+system. All trademarks, copyrights, database rights, and data product terms
+belong strictly to their respective owners and maintainers as enumerated in
+`NOTICE`. Users of the software or viewer remain responsible for complying with
+all upstream provider terms (including Google Earth Engine, Google Maps, Esri,
+OpenStreetMap/OpenTopoMap, ESA Copernicus, USGS/NASA, and UCSB CHIRPS terms of
+use and citation requirements).

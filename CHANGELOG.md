@@ -8,6 +8,12 @@
 - Computed local AOI bounds (`features_bounds`) and added a thread-safe `httplib2` transport fallback in `scripts/common/gee.py` to eliminate Windows `urllib3-future` HTTP/2 stalls (`#12`).
 - Added 4-day scheduled `supabase_keepalive.yml` and an `if: always()` Postgres ping in `realtime_drought_sync.yml`, configured Vercel Supabase environment variables, and redeployed `https://latur-drought.vercel.app/` (`#13`).
 
+### Added
+- Published curated PG scientific deliverables across 5 separate GitHub Releases (`v2026.12-plots`, `v2026.12-shapefiles`, `v2026.12-data`, `v2026.12-gifs`, `v2026.12-docs`) and documented resolved/open scientific tracking in GitHub Issues `#4`–`#20`.
+- Added governance and community documentation: `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `.github/ISSUE_TEMPLATE/*`.
+- Attached dual licensing in `LICENSE` (MIT for original software code; strictly All Rights Reserved to the Project Team for methodology, composite configs, derived outputs, visuals, and documentation) alongside comprehensive third-party attributions in `NOTICE`.
+- Upgraded `README.md` with animated telemetry-style light gold-brown SVGs (`latur_drought_map.svg`, `system_architecture.svg`, `fullstack_flowchart.svg`, `gis_methodology.svg`) and expanded Shields.io status, stack, and coverage badges.
+
 ## November 2026
 
 ### Changed

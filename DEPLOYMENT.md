@@ -34,11 +34,11 @@ The job authenticates with a service account, not a personal login.
 | Secrets | `GEE_SERVICE_ACCOUNT_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL` (migrations) |
 
 Workflows:
-* `ci.yml`: builds the site and runs the Python tests on every push and PR.
-* `realtime_drought_sync.yml`: weekly, plus manual run (optional `period`). Runs tests, then the update, then
-  commits the small status/manifest/state files. With Supabase configured the large derived files are published
-  to Storage and not committed. A failed pipeline still commits `latest_status.json` (status "degraded") and then
-  fails the job.
+* `ci.yml`: builds the Next.js frontend, checks Python compilation, and runs `pytest scripts/tests -q` on every push and PR.
+* `realtime_drought_sync.yml`: weekly, plus manual run (optional `period`). Runs tests, executes the incremental Earth Engine + CDI update, persists `output/zonal/`, `output/thermal/`, and small status/manifest files, publishes to Supabase Storage + Postgres (or commits status `"degraded"` before failing), and pings Supabase.
+* `supabase_keepalive.yml`: scheduled every 4 days (`cron: '0 3 */4 * *'`) to query Postgres REST and prevent Supabase Free Tier 7-day inactivity pausing.
+* `docs.yml`: builds the `MkDocs Material` documentation site (`mkdocs build --strict`) and publishes to GitHub Pages on doc/script updates.
+* `deploy.yml`: deploys `frontend/` to Vercel production (`https://latur-drought.vercel.app/`).
 * `supabase_migrate.yml`: applies `supabase/migrations/*.sql`.
 
 Run "Near-real-time drought update" once by hand after setup and read the log.

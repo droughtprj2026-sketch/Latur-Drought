@@ -5,10 +5,11 @@
 **Owner:** rajnandinikadam221@gmail.com
 
 This document is for developers who will build, run, and extend the Latur
-Drought Monitoring platform. It covers the full stack: data ingestion
-(Sentinel-2 + CHIRPS), index processing (SPI, NDVI, VCI, NSMI → CDI),
-the Node.js backend, the Next.js + Leaflet frontend, and the
-Supabase + SQLite data layer.
+Drought Monitoring platform. It covers the full stack: Google Earth Engine
+ingestion (Sentinel-2, CHIRPS, Landsat 8/9, Sentinel-1), index processing
+(SPI, NDVI, VCI, NSMI, TCI, SMI -> CDI), Next.js App Router API routes &
+Leaflet + Recharts frontend, Supabase Postgres/Storage, and automated GitHub
+Actions workflows. (Note: the legacy `backend-node/` directory is unused.)
 
 ---
 
@@ -41,17 +42,10 @@ Supabase + SQLite data layer.
                                    │
                                    ▼
    ┌───────────────────────────────────────────────────────────┐
-   │  BACKEND                                                  │
-   │  • Node.js API (:4000)   — /api/v1/* index + CDI queries │
-   │                           — auth, upload, static GeoJSON  │
-   └───────────────────────────────────────────────────────────┘
-                                   │
-                                   ▼
-   ┌───────────────────────────────────────────────────────────┐
-   │  FRONTEND  (Next.js 14, App Router)                       │
-   │  • Leaflet choropleth map (village / tehsil polygons)      │
-   │  • Recharts time-series panels (SPI, NDVI, CDI)           │
-   │  • Year / month / index selector                          │
+   │  SERVING & API LAYER  (Next.js 14 App Router + Vercel)    │
+   │  • `frontend/app/api/v1/[...slug]` (Supabase / static fallback) │
+   │  • Leaflet choropleth map (954 village / 10 tehsil polygons)    │
+   │  • Recharts time-series, AOI geometry intersection & export     │
    └───────────────────────────────────────────────────────────┘
 ```
 
@@ -64,13 +58,13 @@ Supabase + SQLite data layer.
 | Frontend              | Next.js 14 (App Router), React 18, TypeScript |
 | Map rendering         | Leaflet 1.9 + react-leaflet                   |
 | Charts                | Recharts (time-series), D3 (heatmaps)         |
-| Styling               | Tailwind CSS                                  |
-| Backend               | **Node.js 20** (Express) — API, auth, uploads |
-| Scripting / science   | **Python 3.11** — rasterio, geopandas, scipy  |
-| Database              | SQLite (local) + **Supabase** (Postgres 15 + PostGIS 3.4) |
-| Object storage        | Supabase Storage                              |
-| Auth                  | Supabase Auth (JWT)                           |
-| Deployment            | Vercel (frontend) · Fly.io / Render (Node) · Supabase cloud |
+| Styling               | Tailwind CSS 3.4                              |
+| API Routes            | **Next.js 14 App Router** (`/api/v1/*`) — reads Supabase Storage & bundled JSON |
+| Scripting / science   | **Python 3.11** — numpy, pandas, scipy, earthengine-api, rasterio, geopandas |
+| Database              | **Supabase** (Postgres 15 + PostGIS 3.4, tables `villages`, `village_monthly`, `pipeline_runs`) |
+| Object storage        | Supabase Storage (public bucket `drought-data`) |
+| Automation & Docs     | GitHub Actions (`ci.yml`, `realtime_drought_sync.yml`, `supabase_keepalive.yml`, `docs.yml`, `deploy.yml`), MkDocs Material |
+| Deployment            | Vercel (`https://latur-drought.vercel.app/`) · Supabase Cloud · GitHub Pages |
 
 ---
 
@@ -130,14 +124,16 @@ drought-monitoring/
 │       ├── json/          # manifest, district monthly, components
 │       └── manifests/     # per-source processing state
 │
-├── outputs/Dashboard/     # Node API reads from here
+├── outputs/Dashboard/     # Dashboard CSV/JSON + latest_status.json (mirrored to Supabase Storage)
 │   ├── drought_monitoring_master.csv
 │   ├── latest_status.json
 │   ├── data_availability.json
 │   └── processing_manifest.json
 │
-├── backend-node/          # API server (Express + SQLite)
-└── frontend/              # Next.js 14 + Leaflet + Recharts
+├── supabase/              # SQL schema and idempotent migrations (0002, 0003)
+├── LICENSE / NOTICE       # Dual license (MIT code; Team IP methodology) & upstream attributions
+├── backend-node/          # Legacy unused prototype (do not deploy)
+└── frontend/              # Next.js 14 + App Router API routes + Leaflet + Recharts
 ```
 
 ---
@@ -620,20 +616,21 @@ chore(deps): bump next to 14.2.5
 ### 9.3 Local verification before pushing
 
 ```bash
-# Backend
-cd backend-node && pnpm lint && pnpm test
+# Frontend & API Verification
+cd frontend && npm ci && npx tsc --noEmit && npm run build
 
-# Frontend
-cd frontend    && pnpm lint && pnpm build
+# Python Pipeline Verification
+pip install -r scripts/requirements-realtime.txt pytest
+python -m pytest scripts/tests -q
 
-# Python
-cd scripts     && ruff check . && pytest
+# Documentation Site Verification
+pip install -r requirements-docs.txt
+mkdocs build --strict
 ```
 
-### 9.4 CI
+### 9.4 CI & Scheduled Automation
 
-GitHub Actions runs the three pipelines above on every PR. A PR cannot
-merge until all three are green.
+GitHub Actions enforces builds and regression checks across `ci.yml` (push/PR validation), `realtime_drought_sync.yml` (weekly GEE + CDI sync + Supabase publish), `supabase_keepalive.yml` (4-day Postgres REST ping preventing Free Tier 7-day pauses), `docs.yml` (MkDocs Pages build), and `deploy.yml` (Vercel production deploy).
 
 ---
 
@@ -641,10 +638,10 @@ merge until all three are green.
 
 | Component           | Host                     | Notes                                       |
 | ------------------- | ------------------------ | ------------------------------------------- |
-| Frontend            | Vercel                   | Project root `frontend/`                    |
-| Node API            | Fly.io (or Render)       | Deploy from `backend-node/`                 |
-| Supabase            | Supabase cloud           | Schema in DEVELOPER.md section 6            |
-| Processed GeoJSON   | Supabase Storage         | Bucket `processed/`, public read            |
+| Frontend & API      | Vercel                   | Project root `frontend/`, live at `https://latur-drought.vercel.app/` |
+| Pipeline & Keepalive | GitHub Actions          | `realtime_drought_sync.yml`, `supabase_keepalive.yml`, `ci.yml`, `docs.yml` |
+| Supabase            | Supabase cloud           | Postgres schema in `supabase/migrations/*.sql` |
+| Processed GeoJSON   | Supabase Storage         | Bucket `drought-data`, public read          |
 
 Secrets live in each host's env panel. Never commit `.env`.
 
