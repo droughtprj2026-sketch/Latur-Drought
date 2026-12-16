@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%" role="img" aria-label="Full Stack Data and Request Flowchart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="100%" role="img" aria-label="Full Stack Architecture Flowchart with Software Icons and Technology Stack">
   <defs>
-    
     <linearGradient id="bgPaper" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FCF8EE"/>
       <stop offset="52%" stop-color="#F6EEDD"/>
@@ -27,209 +26,391 @@
     <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
     </marker>
-    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="0.9" fill="#C9B48C" opacity="0.45"/>
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.85" fill="#C9B48C" opacity="0.48"/>
     </pattern>
-
     <style>
-      
       .title { font: 700 18.5px Georgia, "Times New Roman", serif; fill: #3E2010; letter-spacing: 0.3px; }
-      .sub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7A5C3E; }
-      .sec { font: 700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8A5A2B; letter-spacing: 1px; }
-      .hBox { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #3E2010; }
-      .bTxt { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #5C432B; }
-      .mTxt { font: 500 9.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6B3114; }
-      .pill { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FFFDF7; }
-      .flowBrown { fill: none; stroke: #B4532A; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
-      .flowGold { fill: none; stroke: #D97706; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 2.1s linear infinite; }
-      .flowTeal { fill: none; stroke: #0B6E6E; stroke-width: 1.8; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+      .sub { font: 500 10.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7A5C3E; }
+      .sec { font: 700 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8A5A2B; letter-spacing: 0.8px; }
+      .hBox { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #3E2010; }
+      .bTxt { font: 500 10.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #5C432B; }
+      .mTxt { font: 500 9.6px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6B3114; }
+      .pill { font: 700 8.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FFFDF7; }
+      .chipTxt { font: 600 8.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6B3114; }
+      .stackTitle { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #3E2010; }
+      .stackSub { font: 500 8.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7A5C3E; }
+      .lane { fill: #FFFDF7; fill-opacity: 0.52; stroke: #D2BE98; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .flowBrown { fill: none; stroke: #B4532A; stroke-width: 1.9; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+      .flowGold { fill: none; stroke: #D97706; stroke-width: 1.9; stroke-dasharray: 6 5; animation: dashMove 2.1s linear infinite; }
+      .flowTeal { fill: none; stroke: #0B6E6E; stroke-width: 1.9; stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
       @keyframes dashMove { to { stroke-dashoffset: -22; } }
-      .pulse { animation: pulseNode 2.4s ease-in-out infinite; }
-      @keyframes pulseNode { 0%,100% { opacity: 1; r: 4; } 50% { opacity: 0.42; r: 6.2; } }
-      .pulseSlow { animation: pulseSlow 3.4s ease-in-out infinite; }
-      @keyframes pulseSlow { 0%,100% { opacity: 0.95; } 50% { opacity: 0.55; } }
-
-      .lane { fill: #FFFDF7; fill-opacity: 0.55; stroke: #D2BE98; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .pulse { animation: pulseNode 2.3s ease-in-out infinite; }
+      @keyframes pulseNode { 0%,100% { opacity: 1; r: 4; } 50% { opacity: 0.4; r: 6.2; } }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="1120" height="620" rx="16" fill="url(#bgPaper)" stroke="#CBB68E" stroke-width="1.5"/>
+  <!-- Base Survey Sheet -->
+  <rect x="0" y="0" width="1120" height="690" rx="16" fill="url(#bgPaper)" stroke="#CBB68E" stroke-width="1.5"/>
   <rect x="0" y="0" width="1120" height="5" rx="3" fill="url(#goldBar)"/>
 
-  <!-- Header -->
-  <text x="26" y="36" class="title">FULL-STACK FLOWCHART · INGESTION PIPELINE &amp; DASHBOARD RUNTIME</text>
-  <text x="26" y="55" class="sub">INCREMENTAL SCHEDULED PROCESSING (TOP SWIMLANE) &amp; LIVE CLIENT / API SERVING (BOTTOM SWIMLANE)</text>
+  <!-- Title & Header Pill -->
+  <text x="24" y="36" class="title">FULL-STACK TECH FLOWCHART · SOFTWARE STACK &amp; DATA PIPELINE</text>
+  <text x="24" y="54" class="sub">END-TO-END WORKFLOW ACROSS GITHUB ACTIONS, PYTHON SCIENTIFIC ENGINE, EARTH ENGINE, SUPABASE &amp; NEXT.JS</text>
+  <rect x="886" y="19" width="210" height="28" rx="14" fill="#FFFDF7" stroke="#C9A875" stroke-width="1" filter="url(#softShadow)"/>
+  <circle cx="904" cy="33" r="4" fill="#B4532A" class="pulse"/>
+  <text x="916" y="37" class="mTxt">LIVE STACK · v2026.12</text>
 
-  <!-- Swimlane 1: Backend Pipeline -->
-  <rect x="24" y="72" width="1072" height="314" rx="12" class="lane"/>
-  <text x="40" y="94" class="sec">SWIMLANE A · AUTOMATED EARTH ENGINE INGESTION, SCORING &amp; PUBLISHING FLOW</text>
+  <!-- Tech Stack Bar -->
+  <g filter="url(#softShadow)">
+  <rect x="24.0" y="68" width="145.0" height="34" rx="8" fill="#FFFDF7" stroke="#C9A875" stroke-width="1"/>
+  <rect x="28.0" y="72" width="26" height="26" rx="6" fill="#4F2410"/>
+  <g transform="translate(29.0, 73)">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="#FFFDF7" stroke-width="1.6"/>
+      <circle cx="9" cy="8.5" r="1.5" fill="#FFFDF7"/>
+      <circle cx="15" cy="8.5" r="1.5" fill="#FFFDF7"/>
+      <circle cx="12" cy="16" r="1.5" fill="#FFFDF7"/>
+      <path d="M9 10v2.5c0 1.2 1.2 2 3 2s3-.8 3-2V10" fill="none" stroke="#FFFDF7" stroke-width="1.4"/>
+    </g>
+  <text x="61.0" y="83.5" class="stackTitle">GitHub Actions</text>
+  <text x="61.0" y="95.5" class="stackSub">CI &amp; Cron 11,26</text>
+</g><g filter="url(#softShadow)">
+  <rect x="179.0" y="68" width="145.0" height="34" rx="8" fill="#FFFDF7" stroke="#C9A875" stroke-width="1"/>
+  <rect x="183.0" y="72" width="26" height="26" rx="6" fill="#8A3F17"/>
+  <g transform="translate(184.0, 73)">
+      <path d="M12 4c-3.5 0-3.3 1.5-3.3 1.5v1.8h3.4v.6H7.2S5 7.6 5 11.2s1.9 3.5 1.9 3.5h1.2v-1.7s-.1-1.9 1.9-1.9h3.3s1.8 0 1.8-1.8V5.9S15.4 4 12 4z" fill="#FFFDF7"/>
+      <path d="M12 20c3.5 0 3.3-1.5 3.3-1.5v-1.8h-3.4v-.6h4.9s2.2.3 2.2-3.3-1.9-3.5-1.9-3.5h-1.2v1.7s.1 1.9-1.9 1.9h-3.3s-1.8 0-1.8 1.8v3.4S8.6 20 12 20z" fill="#FDE68A"/>
+      <circle cx="10.2" cy="5.8" r="0.8" fill="#6B3114"/>
+      <circle cx="13.8" cy="18.2" r="0.8" fill="#6B3114"/>
+    </g>
+  <text x="216.0" y="83.5" class="stackTitle">Python 3.11</text>
+  <text x="216.0" y="95.5" class="stackSub">Pandas · SciPy · Pytest</text>
+</g><g filter="url(#softShadow)">
+  <rect x="334.0" y="68" width="145.0" height="34" rx="8" fill="#FFFDF7" stroke="#C9A875" stroke-width="1"/>
+  <rect x="338.0" y="72" width="26" height="26" rx="6" fill="#0B6E6E"/>
+  <g transform="translate(339.0, 73)">
+      <circle cx="12" cy="12" r="7" fill="none" stroke="#FFFDF7" stroke-width="1.5"/>
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-24 12 12)" fill="none" stroke="#FDE68A" stroke-width="1.4"/>
+      <path d="M5 12h14M12 5a10 10 0 0 1 0 14M12 5a10 10 0 0 0 0 14" fill="none" stroke="#FFFDF7" stroke-width="1.1" opacity="0.85"/>
+    </g>
+  <text x="371.0" y="83.5" class="stackTitle">Earth Engine</text>
+  <text x="371.0" y="95.5" class="stackSub">S2 · CHIRPS · L8/9 · S1</text>
+</g><g filter="url(#softShadow)">
+  <rect x="489.0" y="68" width="145.0" height="34" rx="8" fill="#FFFDF7" stroke="#C9A875" stroke-width="1"/>
+  <rect x="493.0" y="72" width="26" height="26" rx="6" fill="#B4532A"/>
+  <g transform="translate(494.0, 73)">
+      <polygon points="13.2,3.5 6.2,13.2 11.8,13.2 10.8,20.5 17.8,10.8 12.2,10.8" fill="#FDE68A" stroke="#FFFDF7" stroke-width="1.1" stroke-linejoin="round"/>
+    </g>
+  <text x="526.0" y="83.5" class="stackTitle">Supabase</text>
+  <text x="526.0" y="95.5" class="stackSub">Storage + PG 17 RLS</text>
+</g><g filter="url(#softShadow)">
+  <rect x="644.0" y="68" width="152.8" height="34" rx="8" fill="#FFFDF7" stroke="#C9A875" stroke-width="1"/>
+  <rect x="648.0" y="72" width="26" height="26" rx="6" fill="#6B3114"/>
+  <g transform="translate(649.0, 73)">
+      <polygon points="12,5 19.5,18 4.5,18" fill="#FFFDF7"/>
+    </g>
+  <text x="681.0" y="83.5" class="stackTitle">Vercel · Next 14</text>
+  <text x="681.0" y="95.5" class="stackSub">App Router + API v1</text>
+</g><g filter="url(#softShadow)">
+  <rect x="806.8" y="68" width="166.4" height="34" rx="8" fill="#FFFDF7" stroke="#C9A875" stroke-width="1"/>
+  <rect x="810.8" y="72" width="26" height="26" rx="6" fill="#D97706"/>
+  <g transform="translate(811.8, 73)">
+      <path d="M12 4.5a5 5 0 0 1 5 5c0 3.7-5 9.5-5 9.5S7 13.2 7 9.5a5 5 0 0 1 5-5z" fill="none" stroke="#FFFDF7" stroke-width="1.6"/>
+      <circle cx="12" cy="9.5" r="1.8" fill="#FDE68A"/>
+      <path d="M5 19.5h14" stroke="#FDE68A" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  <text x="843.8" y="83.5" class="stackTitle">Leaflet · Recharts</text>
+  <text x="843.8" y="95.5" class="stackSub">Turf.js AOI GIS</text>
+</g>
+
+  <!-- Swimlane A: Automated Pipeline -->
+  <rect x="24" y="114" width="1072" height="332" rx="12" fill="url(#dotGrid)" stroke="#D2BE98" stroke-width="1.2"/>
+  <rect x="24" y="114" width="1072" height="332" rx="12" class="lane"/>
+  <text x="40" y="135" class="sec">SWIMLANE A · AUTOMATED INGESTION, SCORING &amp; CLOUD PUBLISHING PIPELINE</text>
 
   <g filter="url(#softShadow)">
-  <rect x="38" y="108" width="184" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="38" y="108" width="184" height="4.5" rx="2.5" fill="#6B3114"/>
-  <text x="52" y="130" class="sec">STEP 01 · TRIGGER</text>
-  <text x="52" y="148" class="hBox">CI / Local Scheduler</text>
-  <rect x="154.0" y="120" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="182.0" y="132" text-anchor="middle" class="pill">START</text>
-  <text x="52" y="166" class="mTxt">Cron 11th &amp; 26th UTC</text>
-  <text x="52" y="182" class="mTxt">Manual --period YYYY-MM</text>
-  <text x="52" y="198" class="bTxt">Loads .env / GH Secrets</text>
+  <rect x="38" y="148" width="198" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="38" y="148" width="198" height="4.5" rx="2.5" fill="#4F2410"/>
+  <rect x="49" y="160" width="28" height="28" rx="7" fill="#4F2410"/>
+  <g transform="translate(51, 162)">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="#FFFDF7" stroke-width="1.6"/>
+      <circle cx="9" cy="8.5" r="1.5" fill="#FFFDF7"/>
+      <circle cx="15" cy="8.5" r="1.5" fill="#FFFDF7"/>
+      <circle cx="12" cy="16" r="1.5" fill="#FFFDF7"/>
+      <path d="M9 10v2.5c0 1.2 1.2 2 3 2s3-.8 3-2V10" fill="none" stroke="#FFFDF7" stroke-width="1.4"/>
+    </g>
+  <text x="84" y="170" class="sec">01 · TRIGGER</text>
+  <text x="84" y="185" class="hBox">GitHub Actions</text>
+  <rect x="176.0" y="159" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="201.0" y="170" text-anchor="middle" class="pill">CI</text>
+  <text x="50" y="205" class="mTxt">Cron: 11th &amp; 26th UTC</text>
+  <text x="50" y="220" class="mTxt">Manual --period YYYY-MM</text>
+  <rect x="50.0" y="252" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="68.0" y="263.2" text-anchor="middle" class="chipTxt">YAML</text>
+  <rect x="91.0" y="252" width="51.9" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="117.0" y="263.2" text-anchor="middle" class="chipTxt">Secrets</text>
+  <rect x="147.9" y="252" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="165.9" y="263.2" text-anchor="middle" class="chipTxt">.env</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="248" y="108" width="200" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="248" y="108" width="200" height="4.5" rx="2.5" fill="#0B6E6E"/>
-  <text x="262" y="130" class="sec">STEP 02 · PRE-FLIGHT</text>
-  <text x="262" y="148" class="hBox">Pytest &amp; SPI Self-Check</text>
-  <rect x="380.0" y="120" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="408.0" y="132" text-anchor="middle" class="pill">GUARD</text>
-  <text x="262" y="166" class="bTxt">45 regression &amp; parity tests</text>
-  <text x="262" y="182" class="bTxt">Recompute historical SPI</text>
-  <text x="262" y="198" class="mTxt">Abort if MAE &gt; 0.05</text>
+  <rect x="260" y="148" width="206" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="260" y="148" width="206" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <rect x="271" y="160" width="28" height="28" rx="7" fill="#0B6E6E"/>
+  <g transform="translate(273, 162)">
+      <path d="M12 4c-3.5 0-3.3 1.5-3.3 1.5v1.8h3.4v.6H7.2S5 7.6 5 11.2s1.9 3.5 1.9 3.5h1.2v-1.7s-.1-1.9 1.9-1.9h3.3s1.8 0 1.8-1.8V5.9S15.4 4 12 4z" fill="#FFFDF7"/>
+      <path d="M12 20c3.5 0 3.3-1.5 3.3-1.5v-1.8h-3.4v-.6h4.9s2.2.3 2.2-3.3-1.9-3.5-1.9-3.5h-1.2v1.7s.1 1.9-1.9 1.9h-3.3s-1.8 0-1.8 1.8v3.4S8.6 20 12 20z" fill="#FDE68A"/>
+      <circle cx="10.2" cy="5.8" r="0.8" fill="#6B3114"/>
+      <circle cx="13.8" cy="18.2" r="0.8" fill="#6B3114"/>
+    </g>
+  <text x="306" y="170" class="sec">02 · GUARDRAILS</text>
+  <text x="306" y="185" class="hBox">Pytest &amp; SPI Check</text>
+  <rect x="397.6" y="159" width="58.4" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="426.8" y="170" text-anchor="middle" class="pill">45 TESTS</text>
+  <text x="272" y="205" class="bTxt">45 parity &amp; math tests</text>
+  <text x="272" y="220" class="mTxt">SPI check: MAE &lt; 0.05</text>
+  <rect x="272.0" y="252" width="46.2" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="295.1" y="263.2" text-anchor="middle" class="chipTxt">pytest</text>
+  <rect x="323.2" y="252" width="40.5" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="343.4" y="263.2" text-anchor="middle" class="chipTxt">scipy</text>
+  <rect x="368.7" y="252" width="40.5" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="388.9" y="263.2" text-anchor="middle" class="chipTxt">numpy</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="474" y="108" width="214" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="474" y="108" width="214" height="4.5" rx="2.5" fill="#D97706"/>
-  <text x="488" y="130" class="sec">STEP 03 · TARGET MONTHS</text>
-  <text x="488" y="148" class="hBox">due_periods() + Repair</text>
-  <rect x="620.0" y="120" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="648.0" y="132" text-anchor="middle" class="pill">QUEUE</text>
-  <text x="488" y="166" class="bTxt">Months since min(S2, CHIRPS)</text>
-  <text x="488" y="182" class="bTxt">Include provisional S2 months</text>
-  <text x="488" y="198" class="bTxt">Attach missing rain (e.g. 09)</text>
+  <rect x="490" y="148" width="208" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="490" y="148" width="208" height="4.5" rx="2.5" fill="#D97706"/>
+  <rect x="501" y="160" width="28" height="28" rx="7" fill="#D97706"/>
+  <g transform="translate(503, 162)">
+      <rect x="4.5" y="5.5" width="15" height="13" rx="2" fill="none" stroke="#FFFDF7" stroke-width="1.5"/>
+      <path d="M4.5 9.5h15M8.5 4v3M15.5 4v3" stroke="#FFFDF7" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M8.5 13h7M8.5 15.8h4.5" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  <text x="536" y="170" class="sec">03 · INCREMENTAL</text>
+  <text x="536" y="185" class="hBox">Manifest Queue</text>
+  <rect x="638.0" y="159" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="663.0" y="170" text-anchor="middle" class="pill">JSON</text>
+  <text x="502" y="205" class="bTxt">Provisional S2 + due mo</text>
+  <text x="502" y="220" class="bTxt">Attach missing rain (09)</text>
+  <rect x="502.0" y="252" width="74.7" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="539.4" y="263.2" text-anchor="middle" class="chipTxt">manifest.py</text>
+  <rect x="581.7" y="252" width="46.2" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="604.8" y="263.2" text-anchor="middle" class="chipTxt">pandas</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="714" y="108" width="206" height="114" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="714" y="108" width="206" height="4.5" rx="2.5" fill="#B4532A"/>
-  <text x="728" y="130" class="sec">STEP 04 · GEE FETCH</text>
-  <text x="728" y="148" class="hBox">Parallel Sensor Pull</text>
-  <rect x="830.0" y="120" width="78.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="869.0" y="132" text-anchor="middle" class="pill">10 BATCHES</text>
-  <text x="728" y="166" class="bTxt">S2: skip if scenes unchanged</text>
-  <text x="728" y="182" class="bTxt">CHIRPS: need 100% month days</text>
-  <text x="728" y="198" class="bTxt">Landsat/S1: month+7d lag</text>
+  <rect x="722" y="148" width="210" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="722" y="148" width="210" height="4.5" rx="2.5" fill="#B4532A"/>
+  <rect x="733" y="160" width="28" height="28" rx="7" fill="#B4532A"/>
+  <g transform="translate(735, 162)">
+      <circle cx="12" cy="12" r="7" fill="none" stroke="#FFFDF7" stroke-width="1.5"/>
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-24 12 12)" fill="none" stroke="#FDE68A" stroke-width="1.4"/>
+      <path d="M5 12h14M12 5a10 10 0 0 1 0 14M12 5a10 10 0 0 0 0 14" fill="none" stroke="#FFFDF7" stroke-width="1.1" opacity="0.85"/>
+    </g>
+  <text x="768" y="170" class="sec">04 · SATELLITE PULL</text>
+  <text x="768" y="185" class="hBox">Earth Engine API</text>
+  <rect x="872.0" y="159" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="897.0" y="170" text-anchor="middle" class="pill">GEE</text>
+  <text x="734" y="205" class="bTxt">S2, CHIRPS, Landsat, S1</text>
+  <text x="734" y="220" class="mTxt">10x100 batches + httplib2</text>
+  <rect x="734.0" y="252" width="74.7" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="771.4" y="263.2" text-anchor="middle" class="chipTxt">earthengine</text>
+  <rect x="813.7" y="252" width="57.6" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="842.5" y="263.2" text-anchor="middle" class="chipTxt">httplib2</text>
 </g>
 
-  <!-- Decision diamond / Gate -->
+  <!-- Decision Diamond -->
   <g filter="url(#softShadow)">
-    <polygon points="1014,116 1082,165 1014,214 946,165" fill="#FFFDF7" stroke="#B4532A" stroke-width="1.8"/>
-    <text x="1014" y="161" text-anchor="middle" class="hBox" font-size="11">New / Valid</text>
-    <text x="1014" y="176" text-anchor="middle" class="hBox" font-size="11">Data?</text>
+    <polygon points="1018,162 1084,212 1018,262 952,212" fill="#FFFDF7" stroke="#B4532A" stroke-width="1.8"/>
+    <text x="1018" y="208" text-anchor="middle" class="hBox" font-size="11">Valid New</text>
+    <text x="1018" y="223" text-anchor="middle" class="hBox" font-size="11">Obs?</text>
   </g>
 
   <!-- Row 2 of Swimlane A -->
   <g filter="url(#softShadow)">
-  <rect x="714" y="250" width="206" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="714" y="250" width="206" height="4.5" rx="2.5" fill="#8A3F17"/>
-  <text x="728" y="272" class="sec">STEP 05 · SCORING</text>
-  <text x="728" y="290" class="hBox">SPI + VCI + CDI Fusion</text>
-  <rect x="817.2" y="262" width="90.8" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="862.6" y="274" text-anchor="middle" class="pill">cdi-v2026.12</text>
-  <text x="728" y="308" class="mTxt">write_spi_tables() all scales</text>
-  <text x="728" y="324" class="mTxt">build_panel_rows / rescore</text>
-  <text x="728" y="340" class="bTxt">Drop NaN; never fill gaps</text>
+  <rect x="722" y="304" width="210" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="722" y="304" width="210" height="4.5" rx="2.5" fill="#8A3F17"/>
+  <rect x="733" y="316" width="28" height="28" rx="7" fill="#8A3F17"/>
+  <g transform="translate(735, 318)">
+      <path d="M17.5 6.5H7.5l4.8 5.5-4.8 5.5h10" fill="none" stroke="#FFFDF7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  <text x="768" y="326" class="sec">05 · INDICES &amp; CDI</text>
+  <text x="768" y="341" class="hBox">NumPy / Pandas Fuse</text>
+  <rect x="872.0" y="315" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="897.0" y="326" text-anchor="middle" class="pill">CDI</text>
+  <text x="734" y="361" class="bTxt">Thom Gamma SPI-1/3/6/12</text>
+  <text x="734" y="376" class="bTxt">Drop NaN; never fill gaps</text>
+  <rect x="734.0" y="408" width="74.7" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="771.4" y="419.2" text-anchor="middle" class="chipTxt">village_cdi</text>
+  <rect x="813.7" y="408" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="831.7" y="419.2" text-anchor="middle" class="chipTxt">YAML</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="474" y="250" width="214" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="474" y="250" width="214" height="4.5" rx="2.5" fill="#D97706"/>
-  <text x="488" y="272" class="sec">STEP 06 · ARTIFACTS</text>
-  <text x="488" y="290" class="hBox">Rebuild Downstream</text>
-  <rect x="617.2" y="262" width="58.8" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="646.6" y="274" text-anchor="middle" class="pill">954/954</text>
-  <text x="488" y="308" class="mTxt">village_timeseries.json</text>
-  <text x="488" y="324" class="mTxt">district_monthly &amp; GeoJSON</text>
-  <text x="488" y="340" class="mTxt">zonal_latest &amp; latest_status</text>
+  <rect x="490" y="304" width="208" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="490" y="304" width="208" height="4.5" rx="2.5" fill="#D97706"/>
+  <rect x="501" y="316" width="28" height="28" rx="7" fill="#D97706"/>
+  <g transform="translate(503, 318)">
+      <polygon points="12,4 20,8 12,12 4,8" fill="none" stroke="#FFFDF7" stroke-width="1.5" stroke-linejoin="round"/>
+      <polyline points="4,12.2 12,16.2 20,12.2" fill="none" stroke="#FDE68A" stroke-width="1.5" stroke-linejoin="round"/>
+      <polyline points="4,16.2 12,20.2 20,16.2" fill="none" stroke="#FFFDF7" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  <text x="536" y="326" class="sec">06 · REBUILD</text>
+  <text x="536" y="341" class="hBox">Zonal &amp; GeoJSON</text>
+  <rect x="635.4" y="315" width="52.6" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="661.7" y="326" text-anchor="middle" class="pill">954 IDs</text>
+  <text x="502" y="361" class="bTxt">954-village timeseries</text>
+  <text x="502" y="376" class="mTxt">district_monthly &amp; status</text>
+  <rect x="502.0" y="408" width="51.9" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="528.0" y="419.2" text-anchor="middle" class="chipTxt">GeoJSON</text>
+  <rect x="558.9" y="408" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="576.9" y="419.2" text-anchor="middle" class="chipTxt">JSON</text>
+  <rect x="599.9" y="408" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="617.9" y="419.2" text-anchor="middle" class="chipTxt">CSV</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="248" y="250" width="200" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="248" y="250" width="200" height="4.5" rx="2.5" fill="#0B6E6E"/>
-  <text x="262" y="272" class="sec">STEP 07 · PUBLISH</text>
-  <text x="262" y="290" class="hBox">Supabase + Git Sync</text>
-  <rect x="380.0" y="262" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="408.0" y="274" text-anchor="middle" class="pill">SYNC</text>
-  <text x="262" y="308" class="bTxt">Upload 11 Storage objects</text>
-  <text x="262" y="324" class="bTxt">Upsert 125k+ monthly rows</text>
-  <text x="262" y="340" class="bTxt">Commit zonal, thermal &amp; CSVs</text>
+  <rect x="260" y="304" width="206" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="260" y="304" width="206" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <rect x="271" y="316" width="28" height="28" rx="7" fill="#0B6E6E"/>
+  <g transform="translate(273, 318)">
+      <polygon points="13.2,3.5 6.2,13.2 11.8,13.2 10.8,20.5 17.8,10.8 12.2,10.8" fill="#FDE68A" stroke="#FFFDF7" stroke-width="1.1" stroke-linejoin="round"/>
+    </g>
+  <text x="306" y="326" class="sec">07 · PUBLISH</text>
+  <text x="306" y="341" class="hBox">Supabase + Git Sync</text>
+  <rect x="406.0" y="315" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="431.0" y="326" text-anchor="middle" class="pill">CLOUD</text>
+  <text x="272" y="361" class="bTxt">11 bucket files + 125k rows</text>
+  <text x="272" y="376" class="bTxt">4-day keep-alive ping</text>
+  <rect x="272.0" y="408" width="51.9" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="297.9" y="419.2" text-anchor="middle" class="chipTxt">Storage</text>
+  <rect x="328.9" y="408" width="63.3" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="360.5" y="419.2" text-anchor="middle" class="chipTxt">PostgREST</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="38" y="250" width="184" height="120" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="38" y="250" width="184" height="4.5" rx="2.5" fill="#4F2410"/>
-  <text x="52" y="272" class="sec">SKIP / DEGRADED</text>
-  <text x="52" y="290" class="hBox">Honest Status Reporting</text>
-  <rect x="132.0" y="262" width="78.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="171.0" y="274" text-anchor="middle" class="pill">NO FAKE OK</text>
-  <text x="52" y="308" class="bTxt">Keep previous sensor date</text>
-  <text x="52" y="324" class="bTxt">Mark degraded if lag &gt; 1 mo</text>
-  <text x="52" y="340" class="bTxt">Exit non-zero on real fault</text>
+  <rect x="38" y="304" width="198" height="128" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="38" y="304" width="198" height="4.5" rx="2.5" fill="#6B3114"/>
+  <rect x="49" y="316" width="28" height="28" rx="7" fill="#6B3114"/>
+  <g transform="translate(51, 318)">
+      <path d="M12 4l6.5 2.6v5.2c0 4.1-2.8 7.3-6.5 8.5-3.7-1.2-6.5-4.4-6.5-8.5V6.6L12 4z" fill="none" stroke="#FFFDF7" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 8.5v4.5M12 15.5h.01" stroke="#FDE68A" stroke-width="1.9" stroke-linecap="round"/>
+    </g>
+  <text x="84" y="326" class="sec">NO-DATA / DEGRADED</text>
+  <text x="84" y="341" class="hBox">Honest Status Gate</text>
+  <rect x="176.0" y="315" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="201.0" y="326" text-anchor="middle" class="pill">AUDIT</text>
+  <text x="50" y="361" class="bTxt">Keep prior source dates</text>
+  <text x="50" y="376" class="bTxt">Mark degraded if lag &gt; 1</text>
+  <rect x="50.0" y="408" width="114.6" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="107.3" y="419.2" text-anchor="middle" class="chipTxt">latest_status.json</text>
 </g>
 
-  <!-- Swimlane A arrows -->
-  <path d="M 222 165 L 246 165" class="flowBrown" marker-end="url(#arrBrown)"/>
-  <path d="M 448 165 L 472 165" class="flowTeal" marker-end="url(#arrTeal)"/>
-  <path d="M 688 165 L 712 165" class="flowGold" marker-end="url(#arrGold)"/>
-  <path d="M 920 165 L 944 165" class="flowBrown" marker-end="url(#arrBrown)"/>
-  <!-- Yes branch down -->
-  <path d="M 1014 214 L 1014 310 L 922 310" class="flowGold" marker-end="url(#arrGold)"/>
-  <text x="1024" y="266" class="mTxt">YES</text>
-  <!-- No branch bottom-left -->
-  <path d="M 946 165 C 930 232, 232 232, 130 248" class="flowBrown" marker-end="url(#arrBrown)"/>
-  <text x="900" y="240" class="mTxt">NO (SKIP / LAG)</text>
-  <path d="M 714 310 L 690 310" class="flowBrown" marker-end="url(#arrBrown)"/>
-  <path d="M 474 310 L 450 310" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <!-- Swimlane A Arrows -->
+  <path d="M 236 212 L 258 212" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 466 212 L 488 212" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <path d="M 698 212 L 720 212" class="flowGold" marker-end="url(#arrGold)"/>
+  <path d="M 932 212 L 950 212" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 1018 262 L 1018 368 L 934 368" class="flowGold" marker-end="url(#arrGold)"/>
+  <text x="1028" y="318" class="mTxt">YES</text>
+  <path d="M 952 212 C 936 289, 236 286, 137 302" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <text x="896" y="293" class="mTxt">NO (SKIP)</text>
+  <path d="M 722 368 L 700 368" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 490 368 L 468 368" class="flowTeal" marker-end="url(#arrTeal)"/>
 
-  <!-- Swimlane 2: Frontend Request Flow -->
-  <rect x="24" y="400" width="1072" height="176" rx="12" class="lane"/>
-  <text x="40" y="422" class="sec">SWIMLANE B · LIVE USER DASHBOARD &amp; API DATA RESOLUTION FLOW (VERCEL + SUPABASE)</text>
+  <!-- Animated packet dots on primary pipeline paths -->
+  <circle r="3.5" fill="#D97706">
+    <animateMotion dur="5.5s" repeatCount="indefinite" path="M 236 212 L 950 212 L 1018 212 L 1018 368 L 260 368"/>
+  </circle>
+
+  <!-- Swimlane B: Frontend Runtime -->
+  <rect x="24" y="460" width="1072" height="192" rx="12" class="lane"/>
+  <text x="40" y="482" class="sec">SWIMLANE B · VERCEL NEXT.JS DASHBOARD &amp; CLIENT GEOSPATIAL RENDERING</text>
 
   <g filter="url(#softShadow)">
-  <rect x="38" y="438" width="198" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="38" y="438" width="198" height="4.5" rx="2.5" fill="#B4532A"/>
-  <text x="52" y="460" class="sec">USER REQUEST</text>
-  <text x="52" y="478" class="hBox">Browser Opens Dashboard</text>
-  <rect x="168.0" y="450" width="56.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="196.0" y="462" text-anchor="middle" class="pill">CLIENT</text>
-  <text x="52" y="496" class="mTxt">https://latur-drought.vercel.app</text>
-  <text x="52" y="512" class="bTxt">Loads Next.js 14 React bundle</text>
-  <text x="52" y="528" class="mTxt">SSR Leaflet skipped (ssr:false)</text>
+  <rect x="38" y="496" width="224" height="140" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="38" y="496" width="224" height="4.5" rx="2.5" fill="#6B3114"/>
+  <rect x="49" y="508" width="28" height="28" rx="7" fill="#6B3114"/>
+  <g transform="translate(51, 510)">
+      <polygon points="12,5 19.5,18 4.5,18" fill="#FFFDF7"/>
+    </g>
+  <text x="84" y="518" class="sec">CLIENT · BROWSER</text>
+  <text x="84" y="533" class="hBox">Vercel Edge &amp; Next 14</text>
+  <rect x="199.4" y="507" width="52.6" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="225.7" y="518" text-anchor="middle" class="pill">SSR/CSR</text>
+  <text x="50" y="553" class="mTxt">latur-drought.vercel.app</text>
+  <text x="50" y="568" class="bTxt">App Router + dynamic map</text>
+  <rect x="50.0" y="612" width="51.9" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="76.0" y="623.2" text-anchor="middle" class="chipTxt">Next 14</text>
+  <rect x="106.9" y="612" width="57.6" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="135.7" y="623.2" text-anchor="middle" class="chipTxt">React 18</text>
+  <rect x="169.5" y="612" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="187.5" y="623.2" text-anchor="middle" class="chipTxt">TS</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="272" y="438" width="224" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="272" y="438" width="224" height="4.5" rx="2.5" fill="#0B6E6E"/>
-  <text x="286" y="460" class="sec">DATA LOADER</text>
-  <text x="286" y="478" class="hBox">dataSource.ts / serverData.ts</text>
-  <rect x="406.0" y="450" width="78.0" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="445.0" y="462" text-anchor="middle" class="pill">LIVE FETCH</text>
-  <text x="286" y="496" class="mTxt">Checks NEXT_PUBLIC_SUPABASE_URL</text>
-  <text x="286" y="512" class="bTxt">Primary: Storage /drought-data/*</text>
-  <text x="286" y="528" class="bTxt">5-min TTL memo + CORS *</text>
+  <rect x="292" y="496" width="236" height="140" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="292" y="496" width="236" height="4.5" rx="2.5" fill="#0B6E6E"/>
+  <rect x="303" y="508" width="28" height="28" rx="7" fill="#0B6E6E"/>
+  <g transform="translate(305, 510)">
+      <path d="M7.5 17.5h9.5a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6-1.3A3.5 3.5 0 0 0 7.5 17.5z" fill="none" stroke="#FFFDF7" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 11v5M9.8 13.8L12 16l2.2-2.2" fill="none" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  <text x="338" y="518" class="sec">PRIMARY SOURCE</text>
+  <text x="338" y="533" class="hBox">Supabase Storage Read</text>
+  <rect x="468.0" y="507" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="493.0" y="518" text-anchor="middle" class="pill">LIVE</text>
+  <text x="304" y="553" class="mTxt">drought-data/* via HTTPS</text>
+  <text x="304" y="568" class="bTxt">5-min TTL cache + CORS *</text>
+  <rect x="304.0" y="612" width="86.1" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="347.1" y="623.2" text-anchor="middle" class="chipTxt">dataSource.ts</text>
+  <rect x="395.1" y="612" width="69.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="429.6" y="623.2" text-anchor="middle" class="chipTxt">serverData</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="532" y="438" width="224" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="532" y="438" width="224" height="4.5" rx="2.5" fill="#D97706"/>
-  <text x="546" y="460" class="sec">RESILIENCE FALLBACK</text>
-  <text x="546" y="478" class="hBox">Bundled Snapshot Guard</text>
-  <rect x="672.4" y="450" width="71.6" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="708.2" y="462" text-anchor="middle" class="pill">SAFEGUARD</text>
-  <text x="546" y="496" class="bTxt">If Storage unreachable / unset:</text>
-  <text x="546" y="512" class="mTxt">Serves /public/data/* copy</text>
-  <text x="546" y="528" class="bTxt">StatusRibbon warns Snapshot</text>
+  <rect x="558" y="496" width="234" height="140" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="558" y="496" width="234" height="4.5" rx="2.5" fill="#D97706"/>
+  <rect x="569" y="508" width="28" height="28" rx="7" fill="#D97706"/>
+  <g transform="translate(571, 510)">
+      <rect x="4.5" y="5.5" width="15" height="3.5" rx="1" fill="none" stroke="#FFFDF7" stroke-width="1.5"/>
+      <path d="M6 9v9.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9" fill="none" stroke="#FFFDF7" stroke-width="1.5"/>
+      <path d="M10 13h4" stroke="#FDE68A" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+  <text x="604" y="518" class="sec">FALLBACK GUARD</text>
+  <text x="604" y="533" class="hBox">Bundled Snapshot</text>
+  <rect x="732.0" y="507" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="757.0" y="518" text-anchor="middle" class="pill">SAFE</text>
+  <text x="570" y="553" class="bTxt">If Storage unreachable:</text>
+  <text x="570" y="568" class="bTxt">Serves /public/data/* + warn</text>
+  <rect x="570.0" y="612" width="80.4" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="610.2" y="623.2" text-anchor="middle" class="chipTxt">StatusRibbon</text>
+  <rect x="655.4" y="612" width="36.0" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="673.4" y="623.2" text-anchor="middle" class="chipTxt">JSON</text>
 </g>
   <g filter="url(#softShadow)">
-  <rect x="792" y="438" width="290" height="122" rx="10" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.1"/>
-  <rect x="792" y="438" width="290" height="4.5" rx="2.5" fill="#6B3114"/>
-  <text x="806" y="460" class="sec">INTERACTIVE RENDER</text>
-  <text x="806" y="478" class="hBox">Map, Charts &amp; API v1</text>
-  <rect x="998.4" y="450" width="71.6" height="18" rx="9" fill="#0B6E6E"/>
-  <text x="1034.2" y="462" text-anchor="middle" class="pill">954 ZONES</text>
-  <text x="806" y="496" class="mTxt">/api/v1/status &amp; /realtime/validate</text>
-  <text x="806" y="512" class="bTxt">954-village Leaflet + Timeline</text>
-  <text x="806" y="528" class="bTxt">AOI Intersection &amp; CSV/PNG Export</text>
+  <rect x="822" y="496" width="260" height="140" rx="11" fill="url(#cardWell)" stroke="#CBB68E" stroke-width="1.15"/>
+  <rect x="822" y="496" width="260" height="4.5" rx="2.5" fill="#B4532A"/>
+  <rect x="833" y="508" width="28" height="28" rx="7" fill="#B4532A"/>
+  <g transform="translate(835, 510)">
+      <path d="M12 4.5a5 5 0 0 1 5 5c0 3.7-5 9.5-5 9.5S7 13.2 7 9.5a5 5 0 0 1 5-5z" fill="none" stroke="#FFFDF7" stroke-width="1.6"/>
+      <circle cx="12" cy="9.5" r="1.8" fill="#FDE68A"/>
+      <path d="M5 19.5h14" stroke="#FDE68A" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  <text x="868" y="518" class="sec">GIS VISUALIZATION</text>
+  <text x="868" y="533" class="hBox">Leaflet · Recharts · Turf</text>
+  <rect x="1022.0" y="507" width="50.0" height="16" rx="8" fill="#0B6E6E"/>
+  <text x="1047.0" y="518" text-anchor="middle" class="pill">UI</text>
+  <text x="834" y="553" class="bTxt">954-village choropleth + API</text>
+  <text x="834" y="568" class="bTxt">AOI polygon cut &amp; CSV/PNG</text>
+  <rect x="834.0" y="612" width="51.9" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="860.0" y="623.2" text-anchor="middle" class="chipTxt">Leaflet</text>
+  <rect x="890.9" y="612" width="57.6" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="919.7" y="623.2" text-anchor="middle" class="chipTxt">Recharts</text>
+  <rect x="953.5" y="612" width="51.9" height="16" rx="4" fill="#F2E7D0" stroke="#D2BE98" stroke-width="0.8"/>
+  <text x="979.5" y="623.2" text-anchor="middle" class="chipTxt">Turf.js</text>
 </g>
 
-  <path d="M 236 499 L 270 499" class="flowBrown" marker-end="url(#arrBrown)"/>
-  <path d="M 496 499 L 530 499" class="flowGold" marker-end="url(#arrGold)"/>
-  <path d="M 756 499 L 790 499" class="flowTeal" marker-end="url(#arrTeal)"/>
-  <!-- Cross-swimlane link from Step 07 Publish down to Live Fetch -->
-  <path d="M 348 370 L 348 436" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <path d="M 262 566 L 290 566" class="flowBrown" marker-end="url(#arrBrown)"/>
+  <path d="M 528 566 L 556 566" class="flowGold" marker-end="url(#arrGold)"/>
+  <path d="M 792 566 L 820 566" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <!-- Cross-swimlane sync from Publish to Live Storage Read -->
+  <path d="M 363 432 L 363 494" class="flowTeal" marker-end="url(#arrTeal)"/>
+  <circle r="3.5" fill="#0B6E6E">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 363 432 L 363 496 L 363 566 L 822 566"/>
+  </circle>
 
-  <text x="26" y="601" class="sub">Department of Geoinformatics, Shivaji University · Keep-alive workflow runs every 4 days so Supabase Postgres stays warm</text>
+  <text x="24" y="672" class="sub">Department of Geoinformatics, Shivaji University · Stack: Python 3.11, Earth Engine, SciPy, Pytest, Supabase (PG 17 + Storage), Next.js 14, Leaflet, Recharts, Turf.js, Vercel</text>
 </svg>
