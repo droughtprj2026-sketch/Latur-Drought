@@ -2,7 +2,7 @@
   <img src="docs/assets/nrtdms_logo.svg" alt="NRTDMS — Latur District, Marathwada" width="100%"/>
 </p>
 
-# NRTDMS — Latur District, Marathwada
+# <img src="docs/assets/nrtdms_mark.svg" alt="NRTDMS Icon" width="34" align="absmiddle"/> NRTDMS — Latur District, Marathwada
 
 <p align="center">
   <strong>Near Real-Time Drought Monitoring System</strong> · <em>Department of Geoinformatics, Shivaji University</em>

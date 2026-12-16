@@ -4,9 +4,14 @@ import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { ClientHeader } from "@/components/header/ClientHeader";
 
 export const metadata: Metadata = {
-  title: "Near Real-Time Drought Monitoring System · Latur",
+  title: "NRTDMS — Latur District, Marathwada",
   description:
-    "Near Real-Time Drought Monitoring System for Latur district, Marathwada. Developed by the Department of Geoinformatics, Shivaji University. Guide: Dr. Sachin S. Panhalkar. Village-level Sentinel-2, Sentinel-1, Landsat land-surface temperature and CHIRPS rainfall with a transparent composite index.",
+    "Near Real-Time Drought Monitoring System (NRTDMS) for Latur district, Marathwada. Developed by the Department of Geoinformatics, Shivaji University. Guide: Dr. Sachin S. Panhalkar. Village-level Sentinel-2, Sentinel-1, Landsat land-surface temperature and CHIRPS rainfall with a transparent composite index.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/logo.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

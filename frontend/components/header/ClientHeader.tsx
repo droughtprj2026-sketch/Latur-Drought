@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useLocale, LocaleSwitcher } from "@/components/i18n/LocaleProvider";
 
@@ -78,13 +79,16 @@ export function ClientHeader() {
       </button>
 
       {/* Title */}
-      <Link href="/" className="flex flex-none items-baseline gap-2" onClick={() => setOpen(false)}>
-        <span className="font-display text-base font-semibold leading-none tracking-tight md:text-[19px]">
-          {t("app.title")}
-        </span>
-        <span className="hidden font-mono text-[10px] uppercase leading-none tracking-[0.18em] text-ink/60 2xl:inline">
-          {t("app.subtitle")}
-        </span>
+      <Link href="/" className="flex flex-none items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Image src="/logo.svg" alt="NRTDMS Logo" width={30} height={30} className="h-7 w-7 flex-none rounded-md md:h-8 md:w-8" priority />
+        <div className="flex items-baseline gap-2">
+          <span className="font-display text-base font-semibold leading-none tracking-tight md:text-[19px]">
+            {t("app.title")}
+          </span>
+          <span className="hidden font-mono text-[10px] uppercase leading-none tracking-[0.18em] text-ink/60 2xl:inline">
+            {t("app.subtitle")}
+          </span>
+        </div>
       </Link>
 
       {/* Desktop nav */}
